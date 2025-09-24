@@ -1,12 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hackerone H101 Android Challenges Walkthrough | Akshansh Jaiswal</title>
+  <meta http-equiv="Content-Language" content="en">
+
+  <meta name="author" content="Akshansh Jaiswal">
+  <meta name="description" content="Complete walkthrough of HackerOne H101 Android CTF challenges by Akshansh Jaiswal. Learn mobile security techniques including APK analysis, traffic interception, and vulnerability exploitation.">
+  <meta name="keywords" content="hackerone h101,android ctf,mobile security,apk analysis,android hacking,ctf writeup,mobile penetration testing,android security,vulnerability research,hackerone ctf,mobile app security">
+  
+  <title>HackerOne H101 Android CTF Challenges Walkthrough | Mobile Security</title>
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://akshanshjaiswal.com/posts/h101.html">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="HackerOne H101 Android CTF Challenges Walkthrough | Mobile Security">
+  <meta property="og:description" content="Complete walkthrough of HackerOne H101 Android CTF challenges. Learn mobile security techniques including APK analysis, traffic interception, and vulnerability exploitation.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akshanshjaiswal.com/posts/h101.html">
+  <meta property="og:image" content="https://akshanshjaiswal.com/assets/images/thermo.jpg">
+  <meta property="og:image:alt" content="HackerOne H101 Android CTF Challenge Screenshot">
+  <meta property="og:site_name" content="Akshansh Jaiswal">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:updated_time" content="2020-06-13T12:00:00+05:30">
+  <meta property="article:published_time" content="2020-06-13T12:00:00+05:30">
+  <meta property="article:modified_time" content="2020-06-13T12:00:00+05:30">
+  <meta property="article:author" content="Akshansh Jaiswal">
+  <meta property="article:section" content="Security">
+  <meta property="article:tag" content="Android Security">
+  <meta property="article:tag" content="CTF">
+  <meta property="article:tag" content="Mobile Security">
+  <meta property="article:tag" content="HackerOne">
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@akshanshjaiswl">
+  <meta name="twitter:creator" content="@akshanshjaiswl">
+  <meta name="twitter:title" content="HackerOne H101 Android CTF Challenges Walkthrough | Mobile Security">
+  <meta name="twitter:description" content="Complete walkthrough of HackerOne H101 Android CTF challenges. Learn mobile security techniques including APK analysis and vulnerability exploitation.">
+  <meta name="twitter:image" content="https://akshanshjaiswal.com/assets/images/thermo.jpg">
+  <meta name="twitter:image:alt" content="HackerOne H101 Android CTF Challenge Screenshot">
+
+  <!-- Additional SEO Meta Tags -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta name="msapplication-TileColor" content="#1a1a1a">
+  
+  <!-- Structured Data for Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "HackerOne H101 Android CTF Challenges Walkthrough",
+    "description": "Complete walkthrough of HackerOne H101 Android CTF challenges covering mobile security techniques",
+    "image": "https://akshanshjaiswal.com/assets/images/thermo.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Akshansh Jaiswal",
+      "url": "https://akshanshjaiswal.com"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Akshansh Jaiswal"
+    },
+    "datePublished": "2020-06-13T12:00:00+05:30",
+    "dateModified": "2020-06-13T12:00:00+05:30",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://akshanshjaiswal.com/posts/h101.html"
+    },
+    "articleSection": "Security",
+    "keywords": ["Android Security", "CTF", "Mobile Security", "HackerOne", "APK Analysis"],
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Android Security"
+      },
+      {
+        "@type": "Thing", 
+        "name": "Mobile Penetration Testing"
+      },
+      {
+        "@type": "Thing",
+        "name": "CTF Competitions"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Twemoji Script -->
+  <script src="https://twemoji.maxcdn.com/v/latest/twemoji.min.js" crossorigin="anonymous"></script>
+  
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="icon" href="../assets/images/dp.jpeg">
-  
+  <link rel="apple-touch-icon" href="../assets/images/dp.jpeg">
 </head>
 <body>
   <nav class="navbar">

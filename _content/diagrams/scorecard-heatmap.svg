@@ -1,0 +1,75 @@
+<svg viewBox="0 0 748 298" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scorecard heatmap: five tools scored one to five across six dimensions">
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<text x="10" y="20" fill="#7d8894" font-size="13">$ scorecard  1 = weak &#183; 5 = strong  (verification is the column that decides trust)</text>
+<text x="199" y="36" text-anchor="middle" fill="#9aa7b5" font-size="12" font-weight="400">Autonomy</text>
+<text x="297" y="36" text-anchor="middle" fill="#00ffcc" font-size="12" font-weight="700">Verif.</text>
+<text x="395" y="36" text-anchor="middle" fill="#9aa7b5" font-size="12" font-weight="400">Scale</text>
+<text x="493" y="36" text-anchor="middle" fill="#9aa7b5" font-size="12" font-weight="400">Observ.</text>
+<text x="591" y="36" text-anchor="middle" fill="#9aa7b5" font-size="12" font-weight="400">Tools</text>
+<text x="689" y="36" text-anchor="middle" fill="#9aa7b5" font-size="12" font-weight="400">Prod.</text>
+<text x="10" y="71" fill="#e8eef6" font-size="12">Shannon</text>
+<rect x="154" y="48" width="90" height="36" rx="6" fill="#17643f" stroke="#1c2532" stroke-width="1"/>
+<text x="199" y="71" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">5</text>
+<rect x="252" y="48" width="90" height="36" rx="6" fill="#4a5a35" stroke="#00ffcc" stroke-width="1.5"/>
+<text x="297" y="71" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="350" y="48" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="395" y="71" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="448" y="48" width="90" height="36" rx="6" fill="#2b6b4a" stroke="#1c2532" stroke-width="1"/>
+<text x="493" y="71" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">4</text>
+<rect x="546" y="48" width="90" height="36" rx="6" fill="#2b6b4a" stroke="#1c2532" stroke-width="1"/>
+<text x="591" y="71" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">4</text>
+<rect x="644" y="48" width="90" height="36" rx="6" fill="#2b6b4a" stroke="#1c2532" stroke-width="1"/>
+<text x="689" y="71" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">4</text>
+<text x="10" y="115" fill="#e8eef6" font-size="12">Strix</text>
+<rect x="154" y="92" width="90" height="36" rx="6" fill="#17643f" stroke="#1c2532" stroke-width="1"/>
+<text x="199" y="115" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">5</text>
+<rect x="252" y="92" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#00ffcc" stroke-width="1.5"/>
+<text x="297" y="115" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<rect x="350" y="92" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="395" y="115" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="448" y="92" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="493" y="115" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="546" y="92" width="90" height="36" rx="6" fill="#17643f" stroke="#1c2532" stroke-width="1"/>
+<text x="591" y="115" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">5</text>
+<rect x="644" y="92" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="689" y="115" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<text x="10" y="159" fill="#e8eef6" font-size="12">PentAGI</text>
+<rect x="154" y="136" width="90" height="36" rx="6" fill="#2b6b4a" stroke="#1c2532" stroke-width="1"/>
+<text x="199" y="159" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">4</text>
+<rect x="252" y="136" width="90" height="36" rx="6" fill="#6e3a3a" stroke="#00ffcc" stroke-width="1.5"/>
+<text x="297" y="159" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">1</text>
+<rect x="350" y="136" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="395" y="159" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="448" y="136" width="90" height="36" rx="6" fill="#17643f" stroke="#1c2532" stroke-width="1"/>
+<text x="493" y="159" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">5</text>
+<rect x="546" y="136" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#1c2532" stroke-width="1"/>
+<text x="591" y="159" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<rect x="644" y="136" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#1c2532" stroke-width="1"/>
+<text x="689" y="159" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<text x="10" y="203" fill="#e8eef6" font-size="12">PentestGPT</text>
+<rect x="154" y="180" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="199" y="203" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="252" y="180" width="90" height="36" rx="6" fill="#6e3a3a" stroke="#00ffcc" stroke-width="1.5"/>
+<text x="297" y="203" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">1</text>
+<rect x="350" y="180" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="395" y="203" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="448" y="180" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="493" y="203" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="546" y="180" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="591" y="203" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="644" y="180" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#1c2532" stroke-width="1"/>
+<text x="689" y="203" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<text x="10" y="247" fill="#e8eef6" font-size="11">PentestAgent</text>
+<rect x="154" y="224" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#1c2532" stroke-width="1"/>
+<text x="199" y="247" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<rect x="252" y="224" width="90" height="36" rx="6" fill="#6e3a3a" stroke="#00ffcc" stroke-width="1.5"/>
+<text x="297" y="247" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">1</text>
+<rect x="350" y="224" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#1c2532" stroke-width="1"/>
+<text x="395" y="247" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<rect x="448" y="224" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="493" y="247" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="546" y="224" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#1c2532" stroke-width="1"/>
+<text x="591" y="247" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<rect x="644" y="224" width="90" height="36" rx="6" fill="#6e3a3a" stroke="#1c2532" stroke-width="1"/>
+<text x="689" y="247" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">1</text>
+</g></svg>

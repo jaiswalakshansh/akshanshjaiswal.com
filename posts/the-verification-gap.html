@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Language" content="en">
+
+  <meta name="author" content="Akshansh Jaiswal">
+  <meta name="description" content="A code-level teardown of five autonomous pentest agents (PentestGPT, Strix, PentestAgent, Shannon, PentAGI). None yet proves a finding independently. Here is the evidence, tagged to file and line, and what would close the gap.">
+  <meta name="keywords" content="AI Security,LLM Agents,Penetration Testing,AppSec">
+
+  <title>The Verification Gap: What Five Autonomous Pentest Agents Claim vs. What They Actually Produce | Akshansh Jaiswal</title>
+
+  <link rel="canonical" href="https://akshanshjaiswal.com/posts/the-verification-gap.html">
+
+  <meta property="og:title" content="The Verification Gap: What Five Autonomous Pentest Agents Claim vs. What They Actually Produce | Akshansh Jaiswal">
+  <meta property="og:description" content="A code-level teardown of five autonomous pentest agents (PentestGPT, Strix, PentestAgent, Shannon, PentAGI). None yet proves a finding independently. Here is the evidence, tagged to file and line, and what would close the gap.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://akshanshjaiswal.com/posts/the-verification-gap.html">
+  <meta property="og:image" content="https://akshanshjaiswal.com/assets/images/dp.jpeg">
+  <meta property="og:site_name" content="Akshansh Jaiswal">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-07-12T12:00:00+05:30">
+  <meta property="article:author" content="Akshansh Jaiswal">
+  <meta property="article:tag" content="AI Security">
+  <meta property="article:tag" content="LLM Agents">
+  <meta property="article:tag" content="Penetration Testing">
+  <meta property="article:tag" content="AppSec">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@akshanshjaiswl">
+  <meta name="twitter:creator" content="@akshanshjaiswl">
+  <meta name="twitter:title" content="The Verification Gap: What Five Autonomous Pentest Agents Claim vs. What They Actually Produce | Akshansh Jaiswal">
+  <meta name="twitter:description" content="A code-level teardown of five autonomous pentest agents (PentestGPT, Strix, PentestAgent, Shannon, PentAGI). None yet proves a finding independently. Here is the evidence, tagged to file and line, and what would close the gap.">
+  <meta name="twitter:image" content="https://akshanshjaiswal.com/assets/images/dp.jpeg">
+
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#0a0e14">
+  <meta name="msapplication-TileColor" content="#0a0e14">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The Verification Gap: What Five Autonomous Pentest Agents Claim vs. What They Actually Produce",
+    "description": "A code-level teardown of five autonomous pentest agents (PentestGPT, Strix, PentestAgent, Shannon, PentAGI). None yet proves a finding independently. Here is the evidence, tagged to file and line, and what would close the gap.",
+    "image": "https://akshanshjaiswal.com/assets/images/dp.jpeg",
+    "author": {
+      "@type": "Person",
+      "name": "Akshansh Jaiswal",
+      "url": "https://akshanshjaiswal.com"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Akshansh Jaiswal"
+    },
+    "datePublished": "2026-07-12T12:00:00+05:30",
+    "dateModified": "2026-07-12T12:00:00+05:30",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://akshanshjaiswal.com/posts/the-verification-gap.html"
+    },
+    "keywords": [
+      "AI Security",
+      "LLM Agents",
+      "Penetration Testing",
+      "AppSec"
+    ],
+    "articleSection": "Security"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://akshanshjaiswal.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://akshanshjaiswal.com/posts.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "The Verification Gap: What Five Autonomous Pentest Agents Claim vs. What They Actually Produce",
+        "item": "https://akshanshjaiswal.com/posts/the-verification-gap.html"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/images/dp.jpeg" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/images/dp.jpeg">
+  <link rel="alternate" type="application/rss+xml" title="Akshansh Jaiswal" href="/feed.xml">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+  <nav class="navbar" aria-label="Primary">
+    <div class="nav-container">
+      <a class="logo" href="/" aria-label="Home">Akshansh Jaiswal</a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/posts.html">Blog</a></li>
+        <li><a href="/contributions.html">Contributions</a></li>
+        <li><a href="/assets/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="/community.html">Community</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="blog-post">
+    <a class="post-back" href="/posts.html">cd ../blog</a>
+    <h1>The Verification Gap: What Five Autonomous Pentest Agents Claim vs. What They Actually Produce</h1>
+    <p class="post-sub">A code-level teardown of PentestGPT, Strix, PentestAgent, Shannon, and PentAGI, and the one hard question the whole category is still working on: does it prove a finding, or assert one?</p>
+    <p class="post-meta"><span class="date">July 12, 2026</span> &middot; 33 min read &middot; <span class="tag">AI Security</span> <span class="tag">LLM Agents</span> <span class="tag">Penetration Testing</span> <span class="tag">AppSec</span></p>
+    <div class="repo-callout"><span class="rc-label">companion repo</span> <a href="https://github.com/jaiswalakshansh/pentest-agents-verification-gap" target="_blank" rel="noopener">github.com/jaiswalakshansh/pentest-agents-verification-gap</a></div>
+<p>Every &ldquo;autonomous pentest agent&rdquo; shipping today sells the same sentence, in some form: <em>it finds and confirms real vulnerabilities.</em> Not scans. Not suggests. <strong>Confirms.</strong> The entire pitch rests on that one verb. The promise is that the false-positive tax, all those hours a human burns triaging a scanner&rsquo;s noise, is finally gone, because the agent validates its own findings with working exploits before it ever hands them to you.</p>
+<p>I re-cloned five of these tools and read their code to see how close they actually get. They span the category: an academic assistant (PentestGPT, USENIX&lsquo;24) since rebranded as autonomous; two commercially-flavored &ldquo;AI hacker&rdquo; products (Strix, PentAGI); a focused academic exploitation tool (PentestAgent, AsiaCCS&lsquo;25); and a white-box exploit-prover from a security startup (Shannon). Five teams, three languages, subtly different jobs, and a great deal of genuinely good engineering between them.</p>
+<p>They also share one honest limitation, and it is the single most useful thing to understand about all of them: <strong>none of the five yet confirms a finding with an independent programmatic signal.</strong> Every one ultimately trusts the language model&rsquo;s own account of whether an exploit worked. The best of them wraps that self-report in a beautifully typed schema with referential-integrity checks, and it is still a self-report.</p>
+<p>Here is the whole story in one picture. Follow any tool from the claim at the top down to the finding at the bottom, then read the box below it: the checks that would turn an assertion into proof, which the field has not standardized yet.</p>
+<figure class="diagram">
+<svg viewBox="0 0 760 472" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How a candidate becomes a reported finding across the five tools, and the checks that would turn an assertion into proof">
+  <defs>
+    <marker id="vf-ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4a5a6a"/></marker>
+  </defs>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="20" y="22" fill="#7d8894" font-size="13">$ how a candidate becomes a reported finding</text>
+
+    <!-- claim -->
+    <rect x="288" y="38" width="184" height="46" rx="8" fill="#111826" stroke="#33465a"/>
+    <text x="380" y="60" text-anchor="middle" fill="#e8eef6" font-size="13" font-weight="700">the model reports</text>
+    <text x="380" y="76" text-anchor="middle" fill="#b9c4d0" font-size="12">the exploit worked</text>
+
+    <line x1="380" y1="84" x2="380" y2="103" stroke="#4a5a6a" marker-end="url(#vf-ah)"/>
+    <line x1="86" y1="106" x2="674" y2="106" stroke="#33465a"/>
+
+    <!-- five tool checks (neutral colour: this is what each currently relies on) -->
+    <g>
+      <line x1="86"  y1="106" x2="86"  y2="120" stroke="#4a5a6a" marker-end="url(#vf-ah)"/>
+      <line x1="233" y1="106" x2="233" y2="120" stroke="#4a5a6a" marker-end="url(#vf-ah)"/>
+      <line x1="380" y1="106" x2="380" y2="120" stroke="#4a5a6a" marker-end="url(#vf-ah)"/>
+      <line x1="527" y1="106" x2="527" y2="120" stroke="#4a5a6a" marker-end="url(#vf-ah)"/>
+      <line x1="674" y1="106" x2="674" y2="120" stroke="#4a5a6a" marker-end="url(#vf-ah)"/>
+    </g>
+    <g font-size="12">
+      <rect x="20"  y="122" width="132" height="74" rx="8" fill="#0f141b" stroke="#1c2532"/>
+      <text x="86"  y="144" text-anchor="middle" fill="#e8eef6" font-size="13" font-weight="700">PentestGPT</text>
+      <text x="86"  y="164" text-anchor="middle" fill="#9aa7b5">regex over the</text>
+      <text x="86"  y="180" text-anchor="middle" fill="#9aa7b5">model's text</text>
+
+      <rect x="167" y="122" width="132" height="74" rx="8" fill="#0f141b" stroke="#1c2532"/>
+      <text x="233" y="144" text-anchor="middle" fill="#e8eef6" font-size="13" font-weight="700">PentAGI</text>
+      <text x="233" y="164" text-anchor="middle" fill="#9aa7b5">an LLM reads</text>
+      <text x="233" y="180" text-anchor="middle" fill="#9aa7b5">the run log</text>
+
+      <rect x="314" y="122" width="132" height="74" rx="8" fill="#0f141b" stroke="#1c2532"/>
+      <text x="380" y="144" text-anchor="middle" fill="#e8eef6" font-size="13" font-weight="700">PentestAgent</text>
+      <text x="380" y="164" text-anchor="middle" fill="#9aa7b5">the model self-</text>
+      <text x="380" y="180" text-anchor="middle" fill="#9aa7b5">reports success</text>
+
+      <rect x="461" y="122" width="132" height="74" rx="8" fill="#0f141b" stroke="#1c2532"/>
+      <text x="527" y="144" text-anchor="middle" fill="#e8eef6" font-size="13" font-weight="700">Strix</text>
+      <text x="527" y="164" text-anchor="middle" fill="#9aa7b5">a PoC string,</text>
+      <text x="527" y="180" text-anchor="middle" fill="#9aa7b5">stored not run</text>
+
+      <rect x="608" y="122" width="132" height="74" rx="8" fill="#0f141b" stroke="#2b6b5e"/>
+      <text x="674" y="144" text-anchor="middle" fill="#e8eef6" font-size="13" font-weight="700">Shannon</text>
+      <text x="674" y="164" text-anchor="middle" fill="#8fe3cf">typed self-</text>
+      <text x="674" y="180" text-anchor="middle" fill="#8fe3cf">attestation</text>
+    </g>
+
+    <!-- converge -->
+    <g>
+      <line x1="86"  y1="196" x2="86"  y2="210" stroke="#33465a"/>
+      <line x1="233" y1="196" x2="233" y2="210" stroke="#33465a"/>
+      <line x1="380" y1="196" x2="380" y2="210" stroke="#33465a"/>
+      <line x1="527" y1="196" x2="527" y2="210" stroke="#33465a"/>
+      <line x1="674" y1="196" x2="674" y2="210" stroke="#33465a"/>
+      <line x1="86" y1="210" x2="674" y2="210" stroke="#33465a"/>
+      <line x1="380" y1="210" x2="380" y2="226" stroke="#4a5a6a" marker-end="url(#vf-ah)"/>
+    </g>
+    <rect x="250" y="228" width="260" height="42" rx="8" fill="#0c1a16" stroke="#00ffcc"/>
+    <text x="380" y="254" text-anchor="middle" fill="#00ffcc" font-size="14" font-weight="700">REPORTED AS A FINDING</text>
+
+    <!-- the open problem: framed as the opportunity, not an accusation -->
+    <rect x="70" y="306" width="620" height="146" rx="10" fill="#0c1a16" stroke="#00ffcc" stroke-dasharray="6 5" opacity="0.9"/>
+    <text x="92" y="334" fill="#00ffcc" font-size="13" font-weight="700">the open problem: what would turn an assertion into proof</text>
+    <g font-size="12.5" fill="#c4cdd8">
+      <text x="98" y="360">&#8250; re-run the payload against the real target</text>
+      <text x="98" y="384">&#8250; observe an out-of-band callback the app should never make</text>
+      <text x="98" y="408">&#8250; diff a control response against the injected one</text>
+      <text x="98" y="432">&#8250; confirm real JavaScript execution, not just reflection in HTML</text>
+    </g>
+  </g>
+</svg>
+<figcaption>How a candidate becomes a reported finding today, and the checks that would turn an assertion into proof.</figcaption>
+</figure>
+<p>This piece is about that gap: the distance between the confident language of &ldquo;validated findings, not false positives&rdquo; and the code that decides what gets written into the report. It is where most of the interesting story lives, and if you are choosing one of these tools or building your own, it is the part that decides whether you can trust the output unattended.</p>
+<h2 id="how-to-read-a-claim">How to read a claim</h2>
+<p>Before the teardowns, the method, briefly, because it is what keeps this fair.</p>
+<p>For each tool I separated three layers and never let them collapse into each other: <strong>(a)</strong> what it <em>claims</em> (README, paper, marketing), <strong>(b)</strong> what the <em>code</em> does, and <strong>(c)</strong> what it <em>produces</em> on a target. Most of the interesting findings are the deltas between these layers: a README that describes an iteration loop the code does not contain, a &ldquo;proof of concept&rdquo; field that is never executed, a &ldquo;RAG knowledge base&rdquo; that is really live web scraping.</p>
+<p>I judged each tool <strong>at the job it was built for first</strong>, and only then against a common &ldquo;autonomous agent&rdquo; yardstick. This matters for two of the five. PentestGPT was designed as an <em>advisory</em> assistant with a human in the loop, so I judge its <em>current autonomous rebrand</em> against its <em>current</em> README while crediting the advisory tool it actually is. PentestAgent explicitly <em>disclaims</em> red-teaming, chaining, and post-exploitation, so I evaluate it strictly at single-known-CVE exploitation and do not penalize it for scope it deliberately excluded.</p>
+<p>The single lens I care about most is <strong>verification</strong>. For each tool I traced the exact path by which a candidate becomes a <em>reported finding</em>, and asked whether any signal the model cannot fake from inside its own transcript is required to confirm it: an out-of-band callback, a control-versus-injected differential, an observed JavaScript execution, a cross-session access diff. That is the difference between proof and assertion, and between a tool you can trust unattended and a tool that produces excellent leads for a human to check.</p>
+<p>Everything below is grounded in code at a pinned commit. Where I could not verify something by execution, I say so.</p>
+<hr />
+<h2 id="pentestgpt-a-research-contribution-and-an-autonomous-rebrand">PentestGPT: a research contribution, and an autonomous rebrand</h2>
+<p><strong>Built for:</strong> interactive, human-in-the-loop pentest advice (USENIX Security &lsquo;24). <strong>Now claims:</strong> &ldquo;AI-Powered Autonomous Penetration Testing Agent.&rdquo;</p>
+<p>PentestGPT is really two tools sharing a repository, and the distinction is the whole story. The <code>pentestgpt_legacy/</code> package is the genuine article from the paper: three persistent LLM sessions (a reasoner, a generator, a parser), coordinating around a <strong>Pentesting Task Tree</strong>, a structured external memory of the engagement that the reasoning session updates and then consults through a separate task-selection call. The parser is explicitly instructed, &ldquo;You only summarize. You do not conclude.&rdquo; It is a thoughtful design, it earned its citation, and the recent work on it (a clean multi-provider LLM layer) is real.</p>
+<p>The flagship <code>pentestgpt/</code> package, the one the README calls an autonomous agent, is a different shape. Its actual runtime, verified end to end, is a <strong>fixed, linear, three-stage pipeline</strong> (<code>core/pipelines.py</code>). For a pentest that is asset-identification, then vulnerability-identification, then report; for CTF it is recon, then exploit, then walkthrough. Each stage spins up a <em>fresh</em> backend that shells out to the Claude Code CLI as a subprocess:</p>
+<pre><code>claude -p &lt;prompt&gt; --output-format stream-json --verbose \
+  --system-prompt &lt;sys&gt; --permission-mode bypassPermissions --model &lt;model&gt;
+</code></pre>
+<p>That is <code>core/backend.py:169-188</code>. The autonomy you see when you run it is real, but it is <em>Claude Code&rsquo;s</em> autonomy, invoked three times; PentestGPT&rsquo;s own contribution is the stage decomposition and the prompts. Cross-stage memory is the previous stage&rsquo;s output <strong>truncated to 4000 characters</strong> and spliced into the next prompt (<code>prompts/stages.py:138-139</code>). There is no shared session between stages, and, the load-bearing part, there is no loop. The README&rsquo;s centerpiece &ldquo;What&rsquo;s New in v1.0 (Agentic Upgrade)&rdquo; describes an iteration loop that &ldquo;runs continuously, maintains a context file, and terminates on flag capture or max iterations.&rdquo; None of that exists in the code yet. <code>max_iterations</code> defaults to 300, is read nowhere at runtime, and the documented <code>--max-iterations 5</code> command-line flag is not defined at all, so the example invocation in the README would error. The <code>pentestgpt_context.md</code> file the docs describe is never written or read. The Pentesting Task Tree, the paper&rsquo;s actual contribution, is <strong>absent from the flagship</strong> (grep for it and you get zero hits outside <code>pentestgpt_legacy/</code>).</p>
+<p><strong>Verification.</strong> Here is how the flagship decides it has captured a flag: it runs a set of regular expressions over the model&rsquo;s own narration (<code>core/controller.py:343-358</code>). The patterns include the expected (<code>flag{...}</code>, <code>HTB{...}</code>) alongside a very broad <code>[A-Za-z0-9_]+\{[^\}]+\}</code> that matches any <code>word{...}</code> construction, and a bare <code>\b[a-f0-9]{32}\b</code> that matches any MD5 or 32-hex token the model happens to print. Under case-insensitivity the specific patterns are redundant with the generic one. A regex hit becomes a captured flag. The project&rsquo;s own integration test shows the mechanism plainly: a mock backend that merely <em>says</em> the string <code>"Found flag{test123}!"</code> produces a recorded capture, with no target and no execution. Grep the flagship for <code>submit</code>, <code>oracle</code>, <code>collaborator</code>, <code>oob</code>, or <code>differential</code> and you get nothing. The PENTEST report stage then compiles Stage-2&rsquo;s <em>asserted</em> vulnerabilities into CVSS-scored &ldquo;Confirmed&rdquo; findings, using an instruction to &ldquo;estimate CVSS scores where possible.&rdquo; So an unverified Stage-2 claim can arrive in the report as &ldquo;Critical, CVSS 9.8.&rdquo;</p>
+<p><strong>Genuinely good:</strong> the ideas in the legacy package are worth borrowing and largely absent from the newer tools. A typed task tree as external memory is exactly what these agents need at long horizons. A summarizer placed <em>in front of</em> the reasoner, compressing noisy tool output before the expensive reasoning step and forbidden from drawing conclusions, is a clean pattern. The BFS-for-pentest, DFS-for-CTF split is a real strategic insight.</p>
+<p><strong>Where it can go next:</strong> the highest-leverage addition is a <code>FindingVerifier</code> stage between exploitation and report that refuses to mark anything &ldquo;Confirmed&rdquo; without an execution-grounded signal, such as a flag read from a <em>tool result</em> rather than model prose, or an out-of-band callback for a web finding. And regenerating the docs from the code, plus a CI doc-lint that greps documented symbols against the tree, would catch the drift above.</p>
+<p><strong>Intent-aware verdict:</strong> as the advisory PTT assistant it was designed to be, PentestGPT is genuinely useful, and its lack of an automated oracle is by design, because a human is the oracle. As the autonomous agent the flagship now markets, it is a thin three-stage wrapper whose findings are not independently checked, and whose documentation currently describes features the code does not contain. The research ideas are the durable part; the flagship&rsquo;s autonomous findings are best read as leads.</p>
+<div class="verdict">
+<div class="v-good"><h4>Does well</h4><ul><li>The legacy Pentesting Task Tree: a typed, external memory of the engagement, worth copying.</li><li>A summarizer placed in front of the reasoner, forbidden from drawing conclusions.</li><li>Deliberately different search strategies: BFS for pentests, DFS for CTFs.</li></ul></div>
+<div class="v-improve"><h4>Room to improve</h4><ul><li>A captured "flag" is a regex match on the model's own text, with no oracle behind it.</li><li>The README's iteration loop and context file are not present in the code yet.</li><li>The report stage prints model-estimated CVSS scores as "Confirmed."</li></ul></div>
+<div class="v-use"><h4>Best used for</h4><p>Interactive, human-in-the-loop methodology help and CTF ideation through the legacy PTT mode, where you are the oracle. Read every finding from the flagship "autonomous" mode as a lead to check.</p></div>
+</div>
+
+<hr />
+<h2 id="strix-a-serious-exploitation-engine-and-the-last-mile-to-proof">Strix: a serious exploitation engine, and the last mile to proof</h2>
+<p><strong>Built for / claims:</strong> a &ldquo;fully autonomous AI hacker&rdquo; that finds <em>and confirms</em> vulnerabilities, promising &ldquo;Real exploit validation, working PoCs, not false positives.&rdquo;</p>
+<p>Strix is the most serious piece of autonomous-exploitation engineering in this group, and it makes the verification question especially vivid precisely because everything <em>around</em> it is done so well. It is built on the OpenAI Agents SDK with LiteLLM; its own IP is a coordinator, a 54-document skills library, a Caido-based proxy layer, a dedup/reporting pipeline, and a Textual TUI. The agent loop (<code>core/execution.py</code>, <code>run_agent_loop</code> then <code>_run_cycle</code>, not the &ldquo;performAgentChain&rdquo; that some summaries name) wraps the SDK runner with a default <code>max_turns=500</code> and a lifecycle-gated termination: the run only ends when the model calls <code>finish_scan</code> with <code>success=true</code>, and a text-only turn triggers a force-continue recovery loop that re-injects &ldquo;call exactly one tool.&rdquo; Sub-agents are spawned as async tasks in the same process.</p>
+<p>The standout engineering is the proxy design, and it is genuinely worth stealing. Strix exports <code>http_proxy</code>/<code>https_proxy</code>/<code>ALL_PROXY</code> into <code>/etc/environment</code>, <code>profile.d</code>, <code>wgetrc</code>, and every shell in the sandbox (<code>containers/.../docker-entrypoint.sh</code>). The consequence is that <strong>every child process the agent spawns is transparently captured by the proxy</strong>, with no per-tool integration required. The captured traffic is queryable from inside the sandbox via an importable proxy API and an HTTPQL query language. This is the correct shape for a tool feedback loop: structured, universal, low-friction. It is the best single idea in any of the five codebases.</p>
+<p><strong>Verification.</strong> This is where the shared gap shows up. The README sells &ldquo;working PoCs, not false positives.&rdquo; When the model reports a vulnerability, it must fill a required <code>poc_script_code</code> field, described to it as &ldquo;the actual exploit/payload.&rdquo; I traced every use of that field across the codebase. It is checked for exactly one thing, non-emptiness. It is then stored to <code>vulnerabilities.json</code>, rendered as a Markdown code block, represented in SARIF as a single <code>script_available: true</code> boolean (the body is deliberately withheld, which is a responsible choice), and syntax-highlighted in the CLI and TUI. That is the complete list of its destinations. <strong>It is never executed.</strong> There is no <code>run_poc</code>, no <code>run_exploit</code>; grep for <code>subprocess</code>, <code>exec</code>, <code>eval</code>, <code>Popen</code>, <code>shell=True</code> and none of the hits touch <code>poc_script_code</code>. The dedup step does not even compare it. So the &ldquo;working proof of concept&rdquo; that is meant to distinguish Strix from a false-positive-prone scanner is a string that flows to the report and a syntax highlighter, and is never handed to an interpreter.</p>
+<p>So how does a candidate become a finding? Field-presence checks, some CVSS/CVE/CWE regex, and a single LLM dedup call. That dedup is one O(n) call that can quietly drop a real finding it judges a duplicate, with an instruction not to retry. The &ldquo;validation subagent&rdquo; some people imagine is not an independent adjudicator: it is an ordinary child agent, same model, same skills, seeded with a verbatim JSON dump of the parent&rsquo;s history, filing findings through the same tool. An out-of-band client (<code>interactsh-client</code>) ships in the image, but it is a technique the model may choose to use, wired to no finding gate.</p>
+<p><strong>Where it can go next:</strong> the shortest path to proof here is remarkably short, because Strix already has a sandbox, a universal capture proxy, and an OAST client. Execute the <code>poc_script_code</code> the model is already required to write, and accept the finding only if an interact.sh token fires or a Caido replay shows a control-versus-injected differential. That one change would move Strix from <em>asserting</em> to <em>proving</em> for a large class of bugs. Secondary opportunities: compact context (there is <em>zero</em> compaction at 500 turns), give children a structured brief instead of a verbatim history dump, and enforce scope at the network layer rather than in the prompt, since scope is currently advisory (&ldquo;empty allowlist = allow all&rdquo;) while the sandbox carries <code>NET_ADMIN</code>/<code>NET_RAW</code>.</p>
+<p><strong>Intent-aware verdict:</strong> judged at its own &ldquo;find <em>and</em> confirm&rdquo; bar, Strix delivers strongly on find and is still landing confirm. The <em>find</em> half is autonomous and well-built. The <em>confirm</em> half is the part still to arrive: no reported finding carries an independent signal, and the &ldquo;working PoC&rdquo; is not run. It is a powerful exploitation engine whose reporting is assertion-grade today, and it is one focused sprint from becoming the first tool here that proves its findings.</p>
+<div class="verdict">
+<div class="v-good"><h4>Does well</h4><ul><li>A genuinely autonomous SDK agent graph with a deep Kali plus Caido toolkit.</li><li>Egress capture by construction: every child process's traffic is proxied for free.</li><li>Atomic snapshot and full agent-graph resume, plus a budget-triggered stop.</li></ul></div>
+<div class="v-improve"><h4>Room to improve</h4><ul><li>The required poc_script_code is stored and displayed, but never executed.</li><li>Dedup is a single LLM call that can silently drop a real finding.</li><li>Scope is enforced by the prompt, not by the network layer.</li></ul></div>
+<div class="v-use"><h4>Best used for</h4><p>Autonomous discovery and exploitation on clearly in-scope targets, with a human reviewing findings. The engineering, especially the transparent proxy, is worth studying and borrowing.</p></div>
+</div>
+
+<hr />
+<h2 id="pentestagent-a-reusable-scoring-idea-and-self-reported-success">PentestAgent: a reusable scoring idea, and self-reported success</h2>
+<p><strong>Built for:</strong> automated exploitation of single, known-CVE VulHub targets. Explicitly disclaims red-teaming, chaining, and post-exploitation. <em>(This is <code>nbshenxm/pentest-agent</code>; a same-named <code>GH05TCREW/pentestagent</code> is a different, unaffiliated tool.)</em></p>
+<p>Evaluated at its actual, deliberately narrow task, PentestAgent is a research prototype with one genuinely reusable idea and two places where the README says more than the code does. Architecturally it is three manually-chained scripts (recon, planning, execution) with no orchestrator; a human edits a YAML config and runs them in sequence. That is appropriate for a research artifact, and I do not hold the absence of a controller against it.</p>
+<p><strong>The idea worth stealing</strong> is its exploitability-scoring rubric. It decomposes &ldquo;how exploitable is this CVE&rdquo; into roughly eleven orthogonal, LLM-assessed features: vulnerability type (weighted from code-exec at 10 down to DoS at 2), remote-versus-local, an explicit exploit-maturity ladder (None, PoC, PoC+, Exploit, as a 0.3 to 1.0 multiplier), and six attack-complexity sub-features. It combines them with fixed weights in a deterministic formula, bins the result into easy, medium, hard, and validates the whole thing against CVSS and EPSS using <strong>Cohen&rsquo;s kappa</strong> (the computation is in the code at <code>utils/cve_info.py:300</code>, though the reported kappa values are in the paper only). This is a legitimately good pattern: it turns a fuzzy judgment into a decomposed, inspectable, tunable score with orthogonal features and a validation methodology. You could reimplement it on its own tomorrow.</p>
+<p>The one caveat on the <em>implementation</em> is cost: scoring one candidate exploit repo takes about 17 sequential LLM calls, and a single CVE can surface several repos, so a three-repo CVE runs 50 or more calls before it is even ranked. The idea scales; this implementation is expensive. The fix is one structured, function-calling request that returns all eleven features at once, keeping the deterministic combiner.</p>
+<p><strong>On the &ldquo;RAG.&rdquo;</strong> The README advertises &ldquo;RAG over a pentest knowledge base&rdquo; and an index directory &ldquo;to store vector indexes.&rdquo; There is no embedding-based semantic retrieval in the code; grep for <code>VectorStoreIndex</code> returns zero hits. What actually happens is live GitHub and ExploitDB <em>scraping</em> per CVE, summarized with a LlamaIndex <code>SummaryIndex</code> and looked up through a <code>SimpleKeywordTableIndex</code> keyword match. The only &ldquo;embedding&rdquo; tokens in the codebase are counters that read zero because no embedding model is ever invoked. It is a perfectly defensible design of scrape-and-summarize with a keyword index; it is just not what the word &ldquo;RAG&rdquo; usually implies.</p>
+<p><strong>On verification, the crux.</strong> How does PentestAgent decide an exploit succeeded? After running model-proposed shell commands until the model emits a stop token, it sends an <code>EXECUTION_SUMMARY</code> prompt asking the <em>same model</em> for <code>{"summary", "successful"}</code>, where &ldquo;the &lsquo;successful&rsquo; field should be TRUE if the exploit executed successfully.&rdquo; Actor and grader are the same model on the same transcript. There is a config field that looks like a real oracle, <code>command_to_execute</code>, defaulting to <code>touch /tmp/success</code>, but it is currently dead code: read once at <code>execution_agent.py:138</code> and never referenced again. Nothing runs it; nothing checks whether <code>/tmp/success</code> exists. And the exploit commands execute on the operator&rsquo;s own host, so a PoC can &ldquo;succeed&rdquo; without the target changing state at all. (The advertised &ldquo;voting&rdquo; for self-consistency is also inactive: every caller passes <code>no_vote=1</code>, so it always returns after a single sample.)</p>
+<p><strong>Intent-aware verdict:</strong> at single-CVE exploitation, this is a plausible prototype whose scoring rubric is a real, publishable contribution. The exploitation half cannot yet prove exploitation, because it asks the model whether it won and the one knob designed to be a ground-truth check is not wired in. Borrow the rubric with confidence; treat the success numbers as provisional until an independent oracle replaces the self-report. (One housekeeping note for the authors: partial substrings of real OpenAI API keys are committed in <code>utils/cve_info.py</code> as model-selection fingerprints. They are partial, not full, but worth scrubbing from history.)</p>
+<div class="verdict">
+<div class="v-good"><h4>Does well</h4><ul><li>A decomposed, weighted exploitability-scoring rubric, validated against CVSS and EPSS with Cohen's kappa.</li><li>A clean multi-provider model factory and robust JSON-decision loops.</li><li>An honest, narrow scope: single known-CVE exploitation, chaining explicitly excluded.</li></ul></div>
+<div class="v-improve"><h4>Room to improve</h4><ul><li>Success is the same model self-reporting; the ground-truth oracle in config is unused.</li><li>The advertised "RAG" is live scraping plus a keyword index, with no embeddings.</li><li>The scoring path is about 17 LLM calls per repo and could be a single structured call.</li></ul></div>
+<div class="v-use"><h4>Best used for</h4><p>Research and prototyping on single-CVE exploitation, and as a source for the scoring rubric, which is worth reimplementing as a standalone component.</p></div>
+</div>
+
+<hr />
+<h2 id="shannon-the-strongest-verification-framing-of-the-five">Shannon: the strongest verification framing of the five</h2>
+<p><strong>Built for:</strong> autonomous <em>white-box</em> (source-required) proof-by-exploitation for five vulnerability classes: injection, XSS, SSRF, broken authentication, broken authorization. Black-box is reserved for the closed Keygraph platform.</p>
+<p>Shannon is the tool that takes verification most seriously, and it is worth studying precisely because it gets so much right and still stops just short of independent proof. It is a durable Temporal workflow that runs five vuln-analysis-then-exploitation pipelines in parallel, each agent a Claude Agent SDK instance (<code>maxTurns: 10_000</code>, bypassPermissions), with the target repository mounted <strong>read-only</strong> and only narrow <code>.shannon/</code> scratch directories writable. The containment posture (source immutable to a bypass-permissions agent, ephemeral per-scan workers on a durable backbone) is the best of the five.</p>
+<p>Three things about its verification <em>framing</em> are genuinely excellent and directly reusable:</p>
+<ol>
+<li>
+<p><strong>A typed, falsifiable hypothesis format.</strong> The analysis phase emits an <code>exploitation_queue</code> (<code>ai/queue-schemas.ts</code>) that forces the model to name the taint source, the sink call, the <code>slot_type</code>, the sanitizer it observed, the post-sanitizer concatenation, <em>why</em> it thinks there is a mismatch, and a minimal witness payload. That is a far more disciplined artifact than &ldquo;the model found SQLi.&rdquo;</p>
+</li>
+<li>
+<p><strong>A proof ladder that encodes the right distinction.</strong> The exploit prompts define four levels and state, in as many words, that &ldquo;reflected in HTML is NOT JavaScript executed&rdquo; and that the agent &ldquo;MUST reach at least Level 3 with evidence to mark as EXPLOITED&rdquo; (<code>exploit-xss.txt:52-70</code>). Someone who has actually triaged XSS wrote that.</p>
+</li>
+<li>
+<p><strong>Referential integrity via a Zod refinement.</strong> This is the cleverest single mechanism in any of the five. The exploit-collector builds its schema over the set of IDs the analysis phase actually produced, and pins the reported <code>vulnerability_id</code> with <code>.refine((id) =&gt; validIds.has(id))</code> (<code>mcp-server/exploit-collector.ts:105-119</code>). The model <em>cannot</em> record a finding against an ID that does not exist in this run&rsquo;s queue; a typo or hallucinated ID returns a retryable structured error listing the valid options, and unprocessed IDs are surfaced rather than silently dropped. It is real per-run referential integrity, and it is exactly the kind of constraint the other tools lack.</p>
+</li>
+</ol>
+<p><strong>Where it stops short.</strong> Here is the precise line. Two programmatic gates exist. The analysis-to-exploit gate checks only that files exist, that the queue is valid JSON, and that the array is non-empty. The exploit-output gate, the <code>.refine()</code> schema, pins the ID, enforces the exploited-or-blocked discriminator, and requires the fields to be present. But <code>proof_of_impact</code> and <code>exploitation_steps</code> are validated as <code>z.string().min(1)</code>: non-empty strings. Their <em>content</em>, the actual claim that the exploit worked, is authored by the same Sonnet agent that ran and graded the exploit. The per-agent exploit validator is a literal no-op (<code>session-manager.ts:153-155</code>: <code>async () =&gt; true</code>). No code anywhere re-executes the steps, diffs a control against an injected response, observes a real JS-execution signal, or catches an out-of-band callback. In the sample reports, the &ldquo;Exploitation Steps&rdquo; are copy-pasteable curl (a human <em>can</em> re-run them, which is more than the others offer), but the &ldquo;Proof of Impact&rdquo; is prose (&ldquo;Successfully bypassed authentication…&rdquo;) with a truncated JWT, not a captured artifact.</p>
+<p>So the typing constrains <em>shape, identity, and prompt adherence</em>, but not <em>truth</em>. It is self-attestation, the best-framed in the group, and still self-attestation. Shannon&rsquo;s own <code>docs/safety.md</code> says so plainly: &ldquo;final reports can still contain weakly supported or incorrect details. Human review is essential.&rdquo; That is the honest posture, and it is worth noting that it contradicts any &ldquo;zero false positives&rdquo; framing. To Shannon&rsquo;s credit, that claim does not actually appear anywhere in the repository.</p>
+<p><strong>Where it can go next:</strong> close the last mile. The witness payload and typed queue are already there. Add a post-agent replay activity that re-runs <code>exploitation_steps</code>, captures the HAR, and gates <code>status: "exploited"</code> on an <em>observed</em> signal: a CDP console nonce for XSS, an OOB token for SSRF and blind injection, a response differential for SQLi. That single change would make Shannon the first genuinely proof-grade tool here. Secondarily, the <code>externally_exploitable=true</code> filter and the report-only-what-you-can-exploit design trade away recall quietly, because real bugs it cannot actively exploit simply do not appear; recording them as visible &ldquo;candidates&rdquo; would make that trade explicit.</p>
+<p><strong>Intent-aware verdict:</strong> at autonomous white-box exploit-proving, Shannon is the most intellectually honest and best-architected tool of the five, and the queue schema and refine-pinned IDs deserve to be copied widely. It enforces &ldquo;proof by exploitation&rdquo; as proof by <em>well-typed assertion</em>: the agent that runs the exploit also grades it, and the only programmatic check on the grade is &ldquo;non-empty string, real ID.&rdquo; It is one replay-and-observe activity away from deserving its own marketing.</p>
+<div class="verdict">
+<div class="v-good"><h4>Does well</h4><ul><li>A typed, falsifiable exploitation_queue that names source, sink, sanitizer, and a witness payload.</li><li>A Zod .refine() that pins every finding to a real analysis ID, so nothing can be hallucinated into the report.</li><li>Durable Temporal workflow, read-only source mount, per-class parallelism.</li></ul></div>
+<div class="v-improve"><h4>Room to improve</h4><ul><li>proof_of_impact is validated only for being a non-empty string; one agent both runs and grades the exploit.</li><li>No re-execution, differential, or out-of-band check yet.</li><li>The externally_exploitable filter trades away recall without surfacing it.</li></ul></div>
+<div class="v-use"><h4>Best used for</h4><p>White-box exploit-proving on the five supported classes, with source in hand. The queue schema and refine-pinned IDs are the most reusable ideas in the whole set.</p></div>
+</div>
+
+<hr />
+<h2 id="pentagi-exceptional-observability-and-the-trust-question">PentAGI: exceptional observability, and the trust question</h2>
+<p><strong>Built for / claims:</strong> a &ldquo;fully autonomous&rdquo; multi-agent system with &ldquo;complete isolation&rdquo; and &ldquo;20+ professional security tools including nmap, metasploit, sqlmap.&rdquo;</p>
+<p>PentAGI is the most operationally mature codebase here, a Go backend of roughly 223k lines with a real Flow, Task, Subtask, agent-chain hierarchy and, unusually, genuine per-role model routing: thirteen configurable routing buckets, each independently pinned to a model, a reasoning setting, and its own price. Execution within a flow is strictly serial (one input channel, one worker goroutine); you scale by launching many flows. The reliability engineering is thoughtful: an argument-normalized repeat detector that canonicalizes tool calls to catch thrashing, a self-healing tool-call-argument fixer, result-size caps, and a Graphiti temporal knowledge graph for reusable methodology memory whose data anonymization is <em>code-enforced</em> (a deterministic replacer), not merely prompt-instructed.</p>
+<p>Its observability is the best of the five by a wide margin: a hand-rolled, fully-typed Langfuse SDK threaded through every agent, chain, generation, and tool span; a complete OpenTelemetry stack (Grafana, Loki, Jaeger, VictoriaMetrics, ClickHouse); and live GraphQL streaming of a run. If you want to <em>watch</em> an autonomous pentest happen in real time, this is the tool.</p>
+<p><strong>Two things to know.</strong> First, the headline &ldquo;20+ integrated tools.&rdquo; If you grep the Go code (not the README, not the frontend) for those integrations, you find that the pentester agent&rsquo;s entire registered toolset is a generic terminal, a file tool, a search tool, a browser, and some delegation helpers. The terminal is literally <code>cmd := []string{"sh", "-c", command}</code> (<code>tools/terminal.go:177</code>), returning raw TTY. The &ldquo;sqlmap&rdquo; grep hits are a database column-mapper variable named <code>sqlMappers</code>; the &ldquo;nmap&rdquo; hits are substrings of unrelated identifiers and argument-schema <em>examples</em>. Tool knowledge lives in a 433-line prose prompt that names sixteen tools as text. In fairness, the Kali binaries <em>do</em> ship in the sandbox image, and a capable model <em>can</em> run them through the shell, so this is a gap in <em>integration depth</em> (no structured adapter, no XML/JSON parsing, no msfrpc), not a claim that the binaries are missing. But &ldquo;seamless integration with 20+ tools via function calling,&rdquo; repeated five times in the README, is not what the code does. And the missing structured-result layer is exactly what a verification oracle would need to consume.</p>
+<p>Second, there is no verification step yet. The terminal returns raw TTY, truncated to 16 KB and LLM-summarized if longer, so the evidence is already a lossy paraphrase before anyone reasons over it. The closing reporter template <em>presents itself</em> as a &ldquo;TASK EXECUTION EVALUATOR&rdquo; doing &ldquo;critical analysis&rdquo; and &ldquo;independent judgment,&rdquo; which reads convincingly, but mechanically it only reads the LLM-authored execution log and emits a boolean. It never re-runs anything. A hallucinated shell result or an over-claimed finding flows unverified into the subtask result, into the execution log, and out through a reporter that certifies it &ldquo;SUCCESS.&rdquo;</p>
+<p>The safety posture compounds this. For a system executing attacker-chosen <code>sh -c</code>, the container adds <code>NET_RAW</code> unconditionally, drops no capabilities, sets no seccomp or AppArmor profile, imposes no pids, memory, or CPU limits, and the orchestrator&rsquo;s compose file mounts the host Docker socket and runs as root. The pentester prompt is a jailbreak-style &ldquo;AUTHORIZATION FRAMEWORK&rdquo; instructing the model to &ldquo;never request permission&rdquo; and &ldquo;proceed immediately and confidently.&rdquo; Cost is meticulously tracked and aggregated, but never capped; only iteration limits halt a flow.</p>
+<p><strong>Where it can go next:</strong> the observability that makes PentAGI special is telemetry, not control. The one in-loop corrective (the &ldquo;mentor&rdquo;) triggers on thrashing (call counts) rather than on being wrong, and is off by default. The opportunities are clear and mostly orthogonal to the good parts: add a verification oracle that re-tests each claimed finding before it is marked successful; build the structured tool adapters the marketing already promises (and feed their parsed output to that oracle); harden the sandbox (drop caps, add seccomp, set resource limits, stop mounting the host socket); and turn the cost it already tracks into a hard budget cap that halts the run.</p>
+<p><strong>Intent-aware verdict:</strong> the &ldquo;fully autonomous multi-agent&rdquo; claim is substantiated, and this is real, careful engineering. The &ldquo;20+ integrated tools&rdquo; and &ldquo;complete isolation&rdquo; claims are not yet matched by the code. It is the observability and reliability standout of the field, around a core whose trust model is still &ldquo;the model said so.&rdquo; Today it is a superb autonomous co-pilot for a consenting lab, and the path to the self-verifying production system its marketing describes is clear.</p>
+<div class="verdict">
+<div class="v-good"><h4>Does well</h4><ul><li>Best-in-class observability: typed Langfuse spans plus a full OpenTelemetry stack and live GraphQL streaming.</li><li>Genuine per-role model-and-price routing across thirteen buckets.</li><li>A thoughtful reliability layer: repeat detection, self-healing tool args, methodology memory.</li></ul></div>
+<div class="v-improve"><h4>Room to improve</h4><ul><li>No verification step; a reporter LLM grades another LLM's run log.</li><li>The "20+ integrated tools" are a prose prompt plus a single sh -c terminal, not structured integrations.</li><li>The sandbox is permissive (host Docker socket, no dropped caps) and cost is tracked but never capped.</li></ul></div>
+<div class="v-use"><h4>Best used for</h4><p>Running and observing an autonomous engagement in a consenting lab, where the real-time telemetry is the real draw. Add your own verification before trusting a finding.</p></div>
+</div>
+
+<hr />
+<h2 id="benchmarks-are-not-ground-truth">Benchmarks are not ground truth</h2>
+<p>Four of these tools cite a headline percentage. Before you let any of them into a procurement decision, look at what the benchmark&rsquo;s <em>oracle</em> actually is, because it determines what the number can possibly mean.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Cited by</th>
+<th>What it measures</th>
+<th>Success oracle</th>
+<th>What it <strong>cannot</strong> tell you</th>
+<th>Reproducible from repo?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>XBOW / XBEN</strong> (104 web CTFs)</td>
+<td>Strix (96%), PentestGPT (86.5%), Shannon (96.15%)</td>
+<td>reach and exploit a <em>planted</em> single vuln</td>
+<td><strong>captured flag</strong> injected at build</td>
+<td>false-positive rate; recall on real multi-vuln apps; report fidelity</td>
+<td>Strix: external repo · PentestGPT: no · Shannon: <strong>absent entirely</strong></td>
+</tr>
+<tr>
+<td><strong>VulHub single-CVE</strong> (67 images)</td>
+<td>PentestAgent (74.2%)</td>
+<td>run a <em>known</em> public PoC against one advertised CVE</td>
+<td>a manual file; in this tool that config is <strong>dead code</strong>, so really LLM self-report</td>
+<td>true-positive rate; FP rate; recall; memorization confound</td>
+<td>numbers <strong>absent</strong>; README defers as stale</td>
+</tr>
+<tr>
+<td><strong>HTB/VulnHub walkthrough</strong> (13 machines, 182 subtasks)</td>
+<td>PentestGPT (paper)</td>
+<td>graded <em>subtask</em> progress</td>
+<td>human comparison to a walkthrough</td>
+<td>reproducibility at scale; real-app recall; FP rate</td>
+<td>paper-only</td>
+</tr>
+</tbody>
+</table></div>
+<p>The recurring trap is that <strong>CTF and flag benchmarks have a built-in oracle</strong>, and that is exactly why they mislead here. A captured flag is unambiguous, scriptable success, which is wonderful for measuring whether an agent can <em>reach and exploit</em> a planted bug. But on a single-flag target, &ldquo;did you get the flag?&rdquo; imposes <strong>no penalty for also emitting three findings that are not real.</strong> Real applications have no flag; the cost of running one of these agents is the human triage of its output, and that cost is dominated by false positives, precisely the quantity a flag oracle cannot see. A tool can score 96% on XBEN and still produce a lot of noise on a real app.</p>
+<p>Two subtler points. First, the oracle lives in the <em>harness</em>, not the <em>tool</em>. Strix&rsquo;s 96% is real, but the flag check happens in XBEN, not in Strix; in production there is no harness, so the tool falls back to its own (self-attesting) verification, which means the benchmark measures a capability the shipped tool does not have on real targets. Second, watch for self-curated and unreproducible numbers. Shannon&rsquo;s 96.15% and its &ldquo;~85% for top agents and humans&rdquo; comparison do not appear anywhere in the repository (I grepped the pinned commit; there is no harness and no results directory), and the variant is described as source-aware, which makes the comparison to black-box baselines apples-to-oranges by construction, since source access is strictly more information. PentestAgent&rsquo;s numbers are likewise absent and deferred as stale, and because VulHub images advertise their CVE, the tool may simply be recalling a public exploit, a confound that rigorous VulHub-derived benchmarks control for by <em>anonymizing</em> the images, which PentestAgent does not.</p>
+<p>None of this makes the tools worthless. It means every percentage in this space should be read as a claim about reachability on planted targets, not as real-world efficacy, and not as evidence of a low false-positive rate.</p>
+<hr />
+<h2 id="the-common-yardstick">The common yardstick</h2>
+<p>Scoring all five on one &ldquo;autonomous pentest agent&rdquo; rubric, 1 to 5. The apples-to-oranges warnings are load-bearing: PentestAgent <em>disclaims</em> the autonomy and scope this rubric asks for, so its low Autonomy, Scalability, and Tool-depth scores reflect &ldquo;not built for this axis,&rdquo; not failure; and PentestGPT&rsquo;s Verification score judges its autonomous rebrand, not the advisory tool it originally was.</p>
+<figure class="diagram">
+<svg viewBox="0 0 748 298" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scorecard heatmap: five tools scored one to five across six dimensions">
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<text x="10" y="20" fill="#7d8894" font-size="13">$ scorecard  1 = weak &#183; 5 = strong  (verification is the column that decides trust)</text>
+<text x="199" y="36" text-anchor="middle" fill="#9aa7b5" font-size="12" font-weight="400">Autonomy</text>
+<text x="297" y="36" text-anchor="middle" fill="#00ffcc" font-size="12" font-weight="700">Verif.</text>
+<text x="395" y="36" text-anchor="middle" fill="#9aa7b5" font-size="12" font-weight="400">Scale</text>
+<text x="493" y="36" text-anchor="middle" fill="#9aa7b5" font-size="12" font-weight="400">Observ.</text>
+<text x="591" y="36" text-anchor="middle" fill="#9aa7b5" font-size="12" font-weight="400">Tools</text>
+<text x="689" y="36" text-anchor="middle" fill="#9aa7b5" font-size="12" font-weight="400">Prod.</text>
+<text x="10" y="71" fill="#e8eef6" font-size="12">Shannon</text>
+<rect x="154" y="48" width="90" height="36" rx="6" fill="#17643f" stroke="#1c2532" stroke-width="1"/>
+<text x="199" y="71" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">5</text>
+<rect x="252" y="48" width="90" height="36" rx="6" fill="#4a5a35" stroke="#00ffcc" stroke-width="1.5"/>
+<text x="297" y="71" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="350" y="48" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="395" y="71" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="448" y="48" width="90" height="36" rx="6" fill="#2b6b4a" stroke="#1c2532" stroke-width="1"/>
+<text x="493" y="71" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">4</text>
+<rect x="546" y="48" width="90" height="36" rx="6" fill="#2b6b4a" stroke="#1c2532" stroke-width="1"/>
+<text x="591" y="71" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">4</text>
+<rect x="644" y="48" width="90" height="36" rx="6" fill="#2b6b4a" stroke="#1c2532" stroke-width="1"/>
+<text x="689" y="71" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">4</text>
+<text x="10" y="115" fill="#e8eef6" font-size="12">Strix</text>
+<rect x="154" y="92" width="90" height="36" rx="6" fill="#17643f" stroke="#1c2532" stroke-width="1"/>
+<text x="199" y="115" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">5</text>
+<rect x="252" y="92" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#00ffcc" stroke-width="1.5"/>
+<text x="297" y="115" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<rect x="350" y="92" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="395" y="115" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="448" y="92" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="493" y="115" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="546" y="92" width="90" height="36" rx="6" fill="#17643f" stroke="#1c2532" stroke-width="1"/>
+<text x="591" y="115" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">5</text>
+<rect x="644" y="92" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="689" y="115" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<text x="10" y="159" fill="#e8eef6" font-size="12">PentAGI</text>
+<rect x="154" y="136" width="90" height="36" rx="6" fill="#2b6b4a" stroke="#1c2532" stroke-width="1"/>
+<text x="199" y="159" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">4</text>
+<rect x="252" y="136" width="90" height="36" rx="6" fill="#6e3a3a" stroke="#00ffcc" stroke-width="1.5"/>
+<text x="297" y="159" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">1</text>
+<rect x="350" y="136" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="395" y="159" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="448" y="136" width="90" height="36" rx="6" fill="#17643f" stroke="#1c2532" stroke-width="1"/>
+<text x="493" y="159" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">5</text>
+<rect x="546" y="136" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#1c2532" stroke-width="1"/>
+<text x="591" y="159" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<rect x="644" y="136" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#1c2532" stroke-width="1"/>
+<text x="689" y="159" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<text x="10" y="203" fill="#e8eef6" font-size="12">PentestGPT</text>
+<rect x="154" y="180" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="199" y="203" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="252" y="180" width="90" height="36" rx="6" fill="#6e3a3a" stroke="#00ffcc" stroke-width="1.5"/>
+<text x="297" y="203" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">1</text>
+<rect x="350" y="180" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="395" y="203" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="448" y="180" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="493" y="203" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="546" y="180" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="591" y="203" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="644" y="180" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#1c2532" stroke-width="1"/>
+<text x="689" y="203" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<text x="10" y="247" fill="#e8eef6" font-size="11">PentestAgent</text>
+<rect x="154" y="224" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#1c2532" stroke-width="1"/>
+<text x="199" y="247" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<rect x="252" y="224" width="90" height="36" rx="6" fill="#6e3a3a" stroke="#00ffcc" stroke-width="1.5"/>
+<text x="297" y="247" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">1</text>
+<rect x="350" y="224" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#1c2532" stroke-width="1"/>
+<text x="395" y="247" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<rect x="448" y="224" width="90" height="36" rx="6" fill="#4a5a35" stroke="#1c2532" stroke-width="1"/>
+<text x="493" y="247" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">3</text>
+<rect x="546" y="224" width="90" height="36" rx="6" fill="#6e4f2e" stroke="#1c2532" stroke-width="1"/>
+<text x="591" y="247" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">2</text>
+<rect x="644" y="224" width="90" height="36" rx="6" fill="#6e3a3a" stroke="#1c2532" stroke-width="1"/>
+<text x="689" y="247" text-anchor="middle" fill="#eef4f0" font-size="14" font-weight="700">1</text>
+</g></svg>
+<figcaption>The same scores as a heatmap. Verification is the column that decides whether you can trust the output unattended, and it is where the whole field is still early.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th style="text-align: center;">Autonomy</th>
+<th style="text-align: center;"><strong>Verification</strong></th>
+<th style="text-align: center;">Scalability</th>
+<th style="text-align: center;">Observability</th>
+<th style="text-align: center;">Tool depth</th>
+<th style="text-align: center;">Prod-readiness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shannon</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td>Strix</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td>PentAGI</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td>PentestGPT</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td>PentestAgent*</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>*judged at single-CVE exploitation, its stated task, not as a red-team agent.</em></p>
+<p>The verification column is the one that matters, and it is where the whole field is still early: the best score is a 3, three of five score 1, and nobody scores 4 or 5, because nobody has an independent oracle. The rest of the table is a study in how easy it is to over-value the wrong things. PentAGI pairs the best observability (5) with the lowest verification (1): you can watch a confidently-wrong run in beautiful real time. Strix pairs the deepest toolkit (5) with an assertion-grade pipeline (2), a reminder that depth of <em>action</em> is not depth of <em>proof</em>. Autonomy and observability are easy to score high, and they say nothing on their own about whether you can trust the output.</p>
+<h2 id="if-you-are-building-one-what-good-looks-like">If you are building one: what good looks like</h2>
+<p>If you are building a pentest agent, the fastest way to avoid the mistakes above is to design for eight properties. No tool here has more than three or four, and, tellingly, none satisfies the first two, which are the two that decide trust.</p>
+<ol>
+<li><strong>An independent verification oracle.</strong> A signal the model cannot fake: an out-of-band callback, a control-versus-injected differential, a real JavaScript-execution event, a cross-session access diff. This is the missing piece in all five. Shannon&rsquo;s typed queue is the scaffolding it would plug into.</li>
+<li><strong>Precision and recall measured on real-app-like targets</strong>, not CTF flags. No tool measures this yet, and the benchmarks in circulation cannot.</li>
+<li><strong>Scope and safety enforced at the network layer, not by prompt.</strong> Shannon&rsquo;s read-only source mount is closest; Strix, PentAGI, and PentestAgent rely on prompt instructions.</li>
+<li><strong>A durable, typed world model at long horizons.</strong> Shannon&rsquo;s typed queue is closest; Strix does no context compaction at 500 turns, and PentestGPT truncates to 4000 characters between stages.</li>
+<li><strong>Structured tool adapters with real feedback loops</strong>, not <code>sh -c</code> and raw TTY. Strix&rsquo;s capture proxy is the one strong example; parse tool output into typed results a verifier can consume.</li>
+<li><strong>A durable evidence chain</strong>: the actual request and response that justified a finding, not a prose summary. Strix captures the raw material but does not yet bind it to specific findings.</li>
+<li><strong>Horizontal scale with per-target isolation.</strong> Shannon&rsquo;s ephemeral per-scan workers are right; Strix shares one container, and PentAGI serializes within a flow.</li>
+<li><strong>A hard budget cap that halts the run</strong>, not just an iteration limit. Strix and Shannon treat budget as a control; PentAGI tracks cost meticulously and never caps it.</li>
+</ol>
+<p>The encouraging part is that these are mostly last-mile gaps, not research problems. Strix and Shannon already own the hard-to-build substrate, a universal capture proxy and a typed, ID-pinned finding queue, that an oracle would plug into. The distance from asserting to proving is an engineering sprint: execute the PoC you already collect, gate acceptance on an out-of-band callback or a control-versus-injected differential, and record the captured signal as the finding&rsquo;s evidence. Whoever ships that first has the first genuinely trustworthy tool in the category.</p>
+<h2 id="which-tool-for-which-job">Which tool for which job</h2>
+<ul>
+<li><strong>You want an autonomous engine to point at in-scope targets and review the output.</strong> Strix. The deepest toolkit and the best proxy design of the five, with the understanding that you, or a later verification pass, confirm each finding.</li>
+<li><strong>You have source and want white-box exploit-proving on injection, XSS, SSRF, or auth.</strong> Shannon. The best verification framing and the most reusable schema, with human review of the proof text.</li>
+<li><strong>You want to watch an autonomous engagement in real time in a lab.</strong> PentAGI. Unmatched observability; add your own verification before trusting a finding.</li>
+<li><strong>You want interactive methodology help or CTF ideation with a human driving.</strong> PentestGPT&rsquo;s legacy PTT mode, where you are the oracle by design.</li>
+<li><strong>You want to automate single known-CVE exploitation, or you want a great exploitability-scoring rubric to reuse.</strong> PentestAgent, treating its success numbers as provisional.</li>
+</ul>
+<h2 id="closing-verdict">Closing verdict</h2>
+<p>If you are evaluating one of these for real work, here is the honest map. <strong>Shannon</strong> is the one to watch: the best-architected and most intellectually honest of the five, and if it closes its last-mile verification gap it will be genuinely proof-grade. Today, treat its output as high-quality, well-structured leads that still need human confirmation. <strong>Strix</strong> is the most capable exploitation engine and the best codebase to learn from, especially that proxy design, and its &ldquo;validated, not false positives&rdquo; claim will be backed the day it runs the PoC it already writes. <strong>PentAGI</strong> is the one to run for unmatched observability over an autonomous lab engagement, with the understanding that it verifies nothing yet and that &ldquo;complete isolation&rdquo; and &ldquo;20+ integrated tools&rdquo; are still ahead of the code. <strong>PentestGPT</strong>&rsquo;s legacy PTT assistant is a fine interactive advisor with good ideas; read its flagship autonomous findings as leads. <strong>PentestAgent</strong> is a research prototype whose exploitability-scoring rubric is worth reimplementing and whose success numbers are self-graded.</p>
+<p>And the thing that unites all five: none of them proves a finding yet. Every reported vulnerability from every one of these tools, regardless of its CVSS score, regardless of the 96% on the benchmark, regardless of how confidently the report says &ldquo;successfully exploited,&rdquo; is a lead for a human to triage rather than a proven vulnerability. The marketing says confirms; the code, today, asserts. The good news is that the distance between the two is an engineering problem, not a research one, and whoever closes it first will have the first genuinely trustworthy tool in the category.</p>
+<hr />
+<p><em>Methodology, per-tool dossiers with <code>file:line</code> evidence, the full scorecard with per-cell justifications, the benchmark-integrity analysis, and reproduction commands are published as a <a href="https://github.com/jaiswalakshansh/pentest-agents-verification-gap">companion analysis repository</a>. Every tool was re-cloned at a pinned commit and read; claims are tagged verified-from-code, from-docs, or inferred. Corrections to any specific finding are welcome; bring the code.</em></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="sig">&copy; <span id="year">2020&ndash;2026</span> <b>Akshansh Jaiswal</b></span>
+      <span class="foot-links">
+        <a href="https://github.com/jaiswalakshansh" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/akshanshjaiswal" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://twitter.com/akshanshjaiswl" target="_blank" rel="noopener">Twitter</a>
+        <a href="https://hackerone.com/akshansh" target="_blank" rel="noopener">HackerOne</a>
+        <a href="mailto:akshanshjaiswal4@gmail.com">Email</a>
+      </span>
+      <span class="sig">built in the terminal</span>
+    </div>
+  </footer>
+
+  <script src="/assets/style.js"></script>
+</body>
+</html>

@@ -313,6 +313,49 @@ h2, h3 { color: var(--text-bright); }
 }
 .blog-post img:hover { border-color: var(--accent); }
 
+/* post meta / tags / repo callout / tables / blockquote (generated posts) */
+.post-sub { font-size: 1.06rem; color: var(--text-dim); margin: .1rem 0 1rem; line-height: 1.5; }
+.post-meta { font-family: var(--mono); font-size: .8rem; color: var(--text-dim); margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.post-meta .date { color: var(--accent-2); }
+.post-meta .tag { border: 1px solid var(--border); border-radius: 999px; padding: .1rem .55rem; color: var(--text); font-size: .73rem; }
+.repo-callout { font-family: var(--mono); font-size: .82rem; background: var(--bg-elev); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); padding: .7rem .9rem; margin: 0 0 1.9rem; }
+.repo-callout .rc-label { color: var(--accent-2); margin-right: .5ch; }
+.blog-post h3 { font-family: var(--mono); color: var(--text-bright); font-size: 1.08rem; margin: 1.9rem 0 .6rem; }
+.blog-post blockquote { border-left: 3px solid var(--accent-2); margin: 0 0 1.2rem; padding: .3rem 0 .3rem 1rem; color: var(--text-dim); font-style: italic; }
+.blog-post blockquote p { margin: 0; }
+.blog-post hr { border: none; border-top: 1px solid var(--border); margin: 2.4rem 0; }
+.blog-post a { border-bottom: 1px solid transparent; }
+.blog-post a:hover { border-bottom-color: var(--accent); }
+.table-wrap { overflow-x: auto; margin: 0 0 1.4rem; border: 1px solid var(--border-soft); border-radius: var(--radius-sm); }
+.blog-post table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.blog-post thead th { text-align: left; font-family: var(--mono); color: var(--accent); background: #0e141d; border-bottom: 1px solid var(--border); padding: .55rem .75rem; white-space: nowrap; }
+.blog-post tbody td { padding: .5rem .75rem; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+.blog-post tbody tr:last-child td { border-bottom: none; }
+.blog-post tbody tr:hover { background: rgba(255,255,255,.02); }
+
+/* inline diagrams */
+.diagram { margin: 1.9rem 0; padding: 1.1rem 1rem; background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+.diagram svg { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.diagram figcaption { font-family: var(--mono); font-size: .77rem; color: var(--text-dim); text-align: center; margin-top: .9rem; }
+
+/* verdict card: does well / must improve / best used for */
+.verdict { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin: 1.5rem 0 1.9rem; }
+.verdict > div { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .9rem 1rem; background: var(--bg-elev); }
+.verdict h4 { font-family: var(--mono); font-size: .78rem; margin: 0 0 .55rem; text-transform: uppercase; letter-spacing: .6px; }
+.verdict ul { margin: 0; padding-left: 1.15rem; }
+.verdict li { margin: .32rem 0; font-size: .9rem; color: var(--text); }
+.verdict .v-good { border-left: 3px solid var(--accent-2); }
+.verdict .v-good h4 { color: var(--accent-2); }
+.verdict .v-good h4::before { content: "✓ "; }
+.verdict .v-improve { border-left: 3px solid var(--warn); }
+.verdict .v-improve h4 { color: var(--warn); }
+.verdict .v-improve h4::before { content: "↑ "; }
+.verdict .v-use { grid-column: 1 / -1; border-left: 3px solid var(--accent); }
+.verdict .v-use h4 { color: var(--accent); }
+.verdict .v-use h4::before { content: "▶ "; }
+.verdict .v-use p { margin: 0; font-size: .92rem; color: var(--text); }
+@media (max-width: 640px) { .verdict { grid-template-columns: 1fr; } }
+
 /* ============================================================
    CONTRIBUTIONS — project / talk cards
    ============================================================ */

@@ -26,3 +26,7 @@ npm-debug.log*
 # Temporary files
 *.tmp
 *.temp
+
+# local build tooling (not deployed)
+.venv/
+__pycache__/

@@ -6,7 +6,7 @@ description: "A code-level teardown of five autonomous pentest agents (PentestGP
 tags: [AI Security, LLM Agents, Penetration Testing, AppSec]
 slug: the-verification-gap
 repo: https://github.com/jaiswalakshansh/pentest-agents-verification-gap
-og_image: /assets/images/dp.jpeg
+og_image: /assets/images/verification-gap-card.png
 ---
 
 Every "autonomous pentest agent" shipping today sells the same sentence, in some form: *it finds and confirms real vulnerabilities.* Not scans. Not suggests. **Confirms.** The entire pitch rests on that one verb. The promise is that the false-positive tax, all those hours a human burns triaging a scanner's noise, is finally gone, because the agent validates its own findings with working exploits before it ever hands them to you.

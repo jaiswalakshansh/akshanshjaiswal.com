@@ -6,7 +6,7 @@
     <atom:link href="https://akshanshjaiswal.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>AI security, bug bounty, and offensive security writeups by Akshansh Jaiswal.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 12 Jul 2026 18:27:34 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 12 Jul 2026 18:33:32 +0000</lastBuildDate>
     <item>
       <title>The Verification Gap: What Five Autonomous Pentest Agents Claim vs. What They Actually Produce</title>
       <link>https://akshanshjaiswal.com/posts/the-verification-gap.html</link>

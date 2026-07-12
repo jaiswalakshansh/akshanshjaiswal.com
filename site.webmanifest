@@ -1,0 +1,14 @@
+{
+  "name": "Akshansh Jaiswal — Security Engineer & Bug Bounty Hunter",
+  "short_name": "Akshansh Jaiswal",
+  "description": "Lead Security Engineer at CRED and bug bounty hunter. Web, mobile, and cloud security research, CTF writeups, and open-source security tools.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0e14",
+  "theme_color": "#0a0e14",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
+    { "src": "/assets/images/dp.jpeg", "type": "image/jpeg", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}

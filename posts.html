@@ -8,13 +8,11 @@
   <meta name="author" content="Akshansh Jaiswal">
   <meta name="description" content="Security blog by Akshansh Jaiswal covering bug bounty techniques, CTF writeups, mobile security, web security, and vulnerability research. Learn from real-world security findings.">
   <meta name="keywords" content="security blog,bug bounty writeups,ctf writeups,vulnerability research,mobile security,web security,android security,hackerone writeups,security tutorials,penetration testing,cybersecurity blog">
-  
+
   <title>Security Blog & CTF Writeups | Akshansh Jaiswal</title>
-  
-  <!-- Canonical URL -->
+
   <link rel="canonical" href="https://akshanshjaiswal.com/posts.html">
-  
-  <!-- Open Graph Meta Tags -->
+
   <meta property="og:title" content="Security Blog & CTF Writeups | Akshansh Jaiswal">
   <meta property="og:description" content="Comprehensive security blog featuring bug bounty techniques, CTF writeups, mobile security research, and vulnerability analysis by security expert Akshansh Jaiswal.">
   <meta property="og:type" content="website">
@@ -23,9 +21,7 @@
   <meta property="og:image:alt" content="Akshansh Jaiswal Security Blog">
   <meta property="og:site_name" content="Akshansh Jaiswal">
   <meta property="og:locale" content="en_US">
-  <meta property="og:updated_time" content="2025-07-22T12:00:00+05:30">
 
-  <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@akshanshjaiswl">
   <meta name="twitter:creator" content="@akshanshjaiswl">
@@ -34,13 +30,12 @@
   <meta name="twitter:image" content="https://akshanshjaiswal.com/assets/images/dp.jpeg">
   <meta name="twitter:image:alt" content="Akshansh Jaiswal Security Blog">
 
-  <!-- Additional SEO Meta Tags -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
-  <meta name="theme-color" content="#1a1a1a">
-  <meta name="msapplication-TileColor" content="#1a1a1a">
-  
-  <!-- Structured Data for Blog -->
+  <meta name="theme-color" content="#0a0e14">
+  <meta name="msapplication-TileColor" content="#0a0e14">
+
+  <!-- Structured Data: Blog -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,49 +43,47 @@
     "name": "Akshansh Jaiswal Security Blog",
     "description": "Security blog covering bug bounty techniques, CTF writeups, mobile security, and vulnerability research",
     "url": "https://akshanshjaiswal.com/posts.html",
-    "author": {
-      "@type": "Person",
-      "name": "Akshansh Jaiswal",
-      "url": "https://akshanshjaiswal.com"
-    },
-    "publisher": {
-      "@type": "Person",
-      "name": "Akshansh Jaiswal"
-    },
+    "author": { "@type": "Person", "name": "Akshansh Jaiswal", "url": "https://akshanshjaiswal.com" },
+    "publisher": { "@type": "Person", "name": "Akshansh Jaiswal" },
     "inLanguage": "en-US",
     "about": [
-      "Cybersecurity",
-      "Bug Bounty Hunting",
-      "CTF Competitions",
-      "Mobile Security",
-      "Web Security",
-      "Vulnerability Research"
+      "Cybersecurity", "Bug Bounty Hunting", "CTF Competitions",
+      "Mobile Security", "Web Security", "Vulnerability Research"
     ]
   }
   </script>
 
-  <!-- Twemoji Script -->
-  <script src="https://twemoji.maxcdn.com/v/latest/twemoji.min.js" crossorigin="anonymous"></script>
-  
-  <link rel="stylesheet" href="assets/style.css">
-  <link rel="icon" href="assets/images/dp.jpeg" />
-  <link rel="apple-touch-icon" href="assets/images/dp.jpeg" />
+  <!-- Structured Data: Breadcrumb -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://akshanshjaiswal.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://akshanshjaiswal.com/posts.html" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/images/dp.jpeg" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/images/dp.jpeg">
+  <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary">
     <div class="nav-container">
-      <div class="logo">Akshansh Jaiswal</div>
-      <button class="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
+      <a class="logo" href="/" aria-label="Home">Akshansh Jaiswal</a>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
       <ul class="nav-links">
-         <li><a href="index.html">Home</a></li>
-        <li><a href="posts.html">Blog</a></li>
-        <li><a href="contributions.html">Contributions</a></li>
-        <li><a href="assets/resume.pdf" target="_blank">Resume</a></li>
-        <li><a href="community.html">Community</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/posts.html">Blog</a></li>
+        <li><a href="/contributions.html">Contributions</a></li>
+        <li><a href="/assets/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="/community.html">Community</a></li>
       </ul>
     </div>
   </nav>
@@ -98,17 +91,32 @@
   <main class="blog-listing">
     <h1>Blog Posts</h1>
     <ul class="post-list">
-      <li><span>July 22, 2025</span> — <a href="https://blog.akshanshjaiswal.com/the-upi-architecture-a-security-look" target="_blank">The UPI Architecture : A Security Look</a></li>
-      <li><span>February 02, 2022</span> — <a href="https://hackerone.com/reports/1434017" target="_blank">Hackerone Hacky-Holidays H1-CTF v2 Writeup</a></li>
-      <li><span>June 18, 2021</span> — <a href="https://hackerone.com/reports/1217702" target="_blank">Hackerone Todayisnew 100k CTF Writeup</a></li>
-      <li><span>January 24, 2021</span> — <a href="https://hackerone.com/reports/1067037" target="_blank">Hackerone Hacky-Holidays H1-CTF Writeup</a></li>
-      <li><span>November 10, 2020</span> — <a href="https://akshanshjaiswal.medium.com/bugpoc-xss-ctf-challenge-6136b33c995e" target="_blank">BugPoc XSS-CTF Writeup</a></li>
-      <li><span>August 31, 2020</span> — <a href="https://akshanshjaiswal.medium.com/vuldroid-app-walkthrough-8f8e4511cad5" target="_blank">Vuldroid - Vulnerable Android App Walkthrough</a></li>
-      <li><span>July 28, 2020</span> — <a href="https://medium.com/@akshanshjaiswal/pre-access-to-victims-account-via-facebook-signup-60219e9e381d" target="_blank">Pre-Access to Victim’s Account via Facebook Signup</a></li>
-      <li><span>June 18, 2020</span> — <a href="https://hackerone.com/reports/889886" target="_blank">Hackerone H1-2006 2020 CTF Writeup</a></li>
-      <li><span>June 13, 2020</span> — <a href="posts/h101.html">Hackerone H101 Android Challenges Walkthrough</a></li>
+      <li><span>July 22, 2025</span> — <a href="https://blog.akshanshjaiswal.com/the-upi-architecture-a-security-look" target="_blank" rel="noopener">The UPI Architecture : A Security Look</a></li>
+      <li><span>February 02, 2022</span> — <a href="https://hackerone.com/reports/1434017" target="_blank" rel="noopener">Hackerone Hacky-Holidays H1-CTF v2 Writeup</a></li>
+      <li><span>June 18, 2021</span> — <a href="https://hackerone.com/reports/1217702" target="_blank" rel="noopener">Hackerone Todayisnew 100k CTF Writeup</a></li>
+      <li><span>January 24, 2021</span> — <a href="https://hackerone.com/reports/1067037" target="_blank" rel="noopener">Hackerone Hacky-Holidays H1-CTF Writeup</a></li>
+      <li><span>November 10, 2020</span> — <a href="https://akshanshjaiswal.medium.com/bugpoc-xss-ctf-challenge-6136b33c995e" target="_blank" rel="noopener">BugPoc XSS-CTF Writeup</a></li>
+      <li><span>August 31, 2020</span> — <a href="https://akshanshjaiswal.medium.com/vuldroid-app-walkthrough-8f8e4511cad5" target="_blank" rel="noopener">Vuldroid - Vulnerable Android App Walkthrough</a></li>
+      <li><span>July 28, 2020</span> — <a href="https://medium.com/@akshanshjaiswal/pre-access-to-victims-account-via-facebook-signup-60219e9e381d" target="_blank" rel="noopener">Pre-Access to Victim’s Account via Facebook Signup</a></li>
+      <li><span>June 18, 2020</span> — <a href="https://hackerone.com/reports/889886" target="_blank" rel="noopener">Hackerone H1-2006 2020 CTF Writeup</a></li>
+      <li><span>June 13, 2020</span> — <a href="/posts/h101.html">Hackerone H101 Android Challenges Walkthrough</a></li>
     </ul>
   </main>
-  <script src="assets/style.js"></script>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="sig">© <span id="year">2020–2026</span> <b>Akshansh Jaiswal</b></span>
+      <span class="foot-links">
+        <a href="https://github.com/jaiswalakshansh" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/akshanshjaiswal" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://twitter.com/akshanshjaiswl" target="_blank" rel="noopener">Twitter</a>
+        <a href="https://hackerone.com/akshansh" target="_blank" rel="noopener">HackerOne</a>
+        <a href="mailto:akshanshjaiswal4@gmail.com">Email</a>
+      </span>
+      <span class="sig">built in the terminal</span>
+    </div>
+  </footer>
+
+  <script src="/assets/style.js"></script>
 </body>
 </html>

@@ -9,9 +9,11 @@ repo: https://github.com/jaiswalakshansh/pentest-agents-verification-gap
 og_image: /assets/images/verification-gap-card.png
 ---
 
-Every "autonomous pentest agent" shipping today sells the same sentence, in some form: *it finds and confirms real vulnerabilities.* Not scans. Not suggests. **Confirms.** The entire pitch rests on that one verb. The promise is that the false-positive tax, all those hours a human burns triaging a scanner's noise, is finally gone, because the agent validates its own findings with working exploits before it ever hands them to you.
+Autonomous pentest agents are a genuinely exciting idea. You point one at a target and it reads the app, plans an attack, and tries to exploit it, largely on its own. Five of the most interesting are open source, and there is real, careful engineering in all of them, which I will credit as we go.
 
-I re-cloned five of these tools and read their code to see how close they actually get. They span the category: an academic assistant (PentestGPT, USENIX'24) since rebranded as autonomous; two commercially-flavored "AI hacker" products (Strix, PentAGI); a focused academic exploitation tool (PentestAgent, AsiaCCS'25); and a white-box exploit-prover from a security startup (Shannon). Five teams, three languages, subtly different jobs, and a great deal of genuinely good engineering between them.
+Most of them make a similar promise, in some form: they do not just *find* vulnerabilities, they *confirm* them, with a working exploit, before anything reaches your report. That one word, *confirm*, is the whole reason you would ever let an agent run unattended. So I re-cloned all five and read the code with a single question in mind: when the agent says an exploit worked, what actually checks that claim before it becomes a finding?
+
+The five span the category: an academic assistant that began life as an interactive tool (PentestGPT, USENIX'24); two commercially-flavored "AI hacker" products (Strix, PentAGI); a focused academic exploitation tool (PentestAgent, AsiaCCS'25); and a white-box exploit-prover from a security startup (Shannon). Five teams, three languages, subtly different jobs, and a great deal of genuinely good engineering between them.
 
 They also share one honest limitation, and it is the single most useful thing to understand about all of them: **none of the five yet confirms a finding with an independent programmatic signal.** Every one ultimately trusts the language model's own account of whether an exploit worked. The best of them wraps that self-report in a beautifully typed schema with referential-integrity checks, and it is still a self-report.
 
@@ -27,7 +29,7 @@ Before the teardowns, the method, briefly, because it is what keeps this fair.
 
 For each tool I separated three layers and never let them collapse into each other: **(a)** what it *claims* (README, paper, marketing), **(b)** what the *code* does, and **(c)** what it *produces* on a target. Most of the interesting findings are the deltas between these layers: a README that describes an iteration loop the code does not contain, a "proof of concept" field that is never executed, a "RAG knowledge base" that is really live web scraping.
 
-I judged each tool **at the job it was built for first**, and only then against a common "autonomous agent" yardstick. This matters for two of the five. PentestGPT was designed as an *advisory* assistant with a human in the loop, so I judge its *current autonomous rebrand* against its *current* README while crediting the advisory tool it actually is. PentestAgent explicitly *disclaims* red-teaming, chaining, and post-exploitation, so I evaluate it strictly at single-known-CVE exploitation and do not penalize it for scope it deliberately excluded.
+I judged each tool **at the job it was built for first**, and only then against a common "autonomous agent" yardstick. This matters for two of the five. PentestGPT was designed as an *advisory* assistant with a human in the loop, so I judge its *current autonomous positioning* against its *current* README while crediting the advisory tool it actually is. PentestAgent explicitly *disclaims* red-teaming, chaining, and post-exploitation, so I evaluate it strictly at single-known-CVE exploitation and do not penalize it for scope it deliberately excluded.
 
 The single lens I care about most is **verification**. For each tool I traced the exact path by which a candidate becomes a *reported finding*, and asked whether any signal the model cannot fake from inside its own transcript is required to confirm it: an out-of-band callback, a control-versus-injected differential, an observed JavaScript execution, a cross-session access diff. That is the difference between proof and assertion, and between a tool you can trust unattended and a tool that produces excellent leads for a human to check.
 
@@ -35,7 +37,7 @@ Everything below is grounded in code at a pinned commit. Where I could not verif
 
 ---
 
-## PentestGPT: a research contribution, and an autonomous rebrand
+## PentestGPT: from research assistant to autonomous agent
 
 **Built for:** interactive, human-in-the-loop pentest advice (USENIX Security '24). **Now claims:** "AI-Powered Autonomous Penetration Testing Agent."
 
@@ -190,7 +192,7 @@ None of this makes the tools worthless. It means every percentage in this space 
 
 ## The common yardstick
 
-Scoring all five on one "autonomous pentest agent" rubric, 1 to 5. The apples-to-oranges warnings are load-bearing: PentestAgent *disclaims* the autonomy and scope this rubric asks for, so its low Autonomy, Scalability, and Tool-depth scores reflect "not built for this axis," not failure; and PentestGPT's Verification score judges its autonomous rebrand, not the advisory tool it originally was.
+Scoring all five on one "autonomous pentest agent" rubric, 1 to 5. The apples-to-oranges warnings are load-bearing: PentestAgent *disclaims* the autonomy and scope this rubric asks for, so its low Autonomy, Scalability, and Tool-depth scores reflect "not built for this axis," not failure; and PentestGPT's Verification score judges its autonomous positioning, not the advisory tool it originally was.
 
 DIAGRAM::scorecard-heatmap::The same scores as a heatmap. Verification is the column that decides whether you can trust the output unattended, and it is where the whole field is still early.
 

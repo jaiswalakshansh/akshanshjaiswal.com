@@ -65,6 +65,10 @@ ICONS = """  <link rel="stylesheet" href="/assets/style.css">
 # ---- legacy / external blog entries (preserved in the index) ------------------
 # date (ISO), display, title, url, external?
 LEGACY_POSTS = [
+    ("2026-11-26", "November 26, 2026", "Inside ARTEX: How an AI Hacker Thinks for Eight Hours Straight",
+     "https://blog.akshanshjaiswal.com/inside-artex-how-an-ai-hacker-thinks-for-eight-hours-straight", True),
+    ("2026-10-21", "October 21, 2026", "The eMudhra Certificate Incident: Why Eight Weak Keys Became a Big Internet Security Issue",
+     "https://blog.akshanshjaiswal.com/the-emudhra-certificate-incident-why-eight-weak-keys-became-a-big-internet-security-issue", True),
     ("2025-07-22", "July 22, 2025", "The UPI Architecture : A Security Look",
      "https://blog.akshanshjaiswal.com/the-upi-architecture-a-security-look", True),
     ("2022-02-02", "February 02, 2022", "Hackerone Hacky-Holidays H1-CTF v2 Writeup",
@@ -335,7 +339,7 @@ def render_rss(native):
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
         "  <channel>\n"
-        "    <title>Akshansh Jaiswal &mdash; Security Blog</title>\n"
+        "    <title>Akshansh Jaiswal — Security Blog</title>\n"
         f"    <link>{SITE_URL}/posts.html</link>\n"
         '    <atom:link href="' + SITE_URL + '/feed.xml" rel="self" type="application/rss+xml"/>\n'
         "    <description>AI security, bug bounty, and offensive security writeups by Akshansh Jaiswal.</description>\n"

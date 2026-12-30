@@ -38,55 +38,87 @@
   <!-- Structured Data: Projects -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Security Projects & Contributions",
-    "description": "Open-source security tools and conference presentations on AI, application, mobile, and offensive security by Akshansh Jaiswal",
-    "url": "https://akshanshjaiswal.com/contributions.html",
-    "author": { "@type": "Person", "name": "Akshansh Jaiswal", "url": "https://akshanshjaiswal.com" },
-    "hasPart": [
-      {
-        "@type": "Event",
-        "name": "Context is the Moat: Why AI Security Tools Fail Without It",
-        "description": "A BSides Ume 2026 talk on why AI security tools need organization-specific codebase, infrastructure, and incident context to work reliably in production.",
-        "url": "https://indico.neic.no/event/287/contributions/1485/",
-        "startDate": "2026-06-17T10:00:00+02:00",
-        "endDate": "2026-06-17T10:30:00+02:00",
-        "eventStatus": "https://schema.org/EventCompleted",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "location": {
-          "@type": "Place",
-          "name": "HUM.D.210 Hummelhonung, Umeå Universitet",
-          "address": "Biblioteksgränd 5, Umeå, Sweden"
-        },
-        "performer": { "@type": "Person", "name": "Akshansh Jaiswal", "url": "https://akshanshjaiswal.com" }
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Security Projects & Contributions",
+  "description": "Open-source security tools and conference presentations on AI, application, mobile, and offensive security by Akshansh Jaiswal",
+  "url": "https://akshanshjaiswal.com/contributions.html",
+  "author": {
+    "@type": "Person",
+    "name": "Akshansh Jaiswal",
+    "url": "https://akshanshjaiswal.com"
+  },
+  "hasPart": [
+    {
+      "@type": "Event",
+      "name": "Context is the Moat: Why AI Security Tools Fail Without It",
+      "description": "A BSides Ume 2026 talk on why AI security tools need organization-specific codebase, infrastructure, and incident context to work reliably in production.",
+      "url": "https://indico.neic.no/event/287/contributions/1485/",
+      "startDate": "2026-06-17T10:00:00+02:00",
+      "endDate": "2026-06-17T10:30:00+02:00",
+      "eventStatus": "https://schema.org/EventCompleted",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "HUM.D.210 Hummelhonung, Umeå Universitet",
+        "address": "Biblioteksgränd 5, Umeå, Sweden"
       },
-      {
-        "@type": "SoftwareApplication",
-        "name": "Damn Vulnerable Bank App (DVBA)",
-        "description": "An intentionally vulnerable Node.js-based banking application to help bug bounty hunters and developers understand common security flaws",
-        "url": "https://github.com/rewanthtammana/Damn-Vulnerable-Bank",
-        "applicationCategory": "Security Tool",
-        "operatingSystem": "Cross-platform"
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "Vuldroid",
-        "description": "A vulnerable Android application designed for learning and practicing mobile app exploitation techniques",
-        "url": "https://github.com/jaiswalakshansh/Vuldroid",
-        "applicationCategory": "Security Tool",
-        "operatingSystem": "Android"
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "Patronus",
-        "description": "A powerful Android runtime instrumentation framework focused on red team assessments and app analysis",
-        "url": "https://github.com/th3-j0k3r/Patronus",
-        "applicationCategory": "Security Tool",
-        "operatingSystem": "Android"
+      "performer": {
+        "@type": "Person",
+        "name": "Akshansh Jaiswal",
+        "url": "https://akshanshjaiswal.com"
       }
-    ]
-  }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Damn Vulnerable Bank App (DVBA)",
+      "description": "An intentionally vulnerable Node.js-based banking application to help bug bounty hunters and developers understand common security flaws",
+      "url": "https://github.com/rewanthtammana/Damn-Vulnerable-Bank",
+      "applicationCategory": "Security Tool",
+      "operatingSystem": "Cross-platform"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Vuldroid",
+      "description": "A vulnerable Android application designed for learning and practicing mobile app exploitation techniques",
+      "url": "https://github.com/jaiswalakshansh/Vuldroid",
+      "applicationCategory": "Security Tool",
+      "operatingSystem": "Android"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Patronus",
+      "description": "A powerful Android runtime instrumentation framework focused on red team assessments and app analysis",
+      "url": "https://github.com/th3-j0k3r/Patronus",
+      "applicationCategory": "Security Tool",
+      "operatingSystem": "Android"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "crucible",
+      "description": "A static-analysis prototype combining tree-sitter taint analysis for Python, JavaScript, and TypeScript with validation gates and SARIF output. Execution-based proof is limited to supported Python code-execution sinks.",
+      "url": "https://github.com/jaiswalakshansh/crucible"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Reversing-Vulnerabilities",
+      "description": "Self-contained Docker labs for publicly disclosed vulnerabilities. Root-cause and code-flow analysis, reproduction steps, and patched controls cover GitLab, PHP, Brotli/Node.js, simple-git, and Pangolin.",
+      "url": "https://github.com/jaiswalakshansh/Reversing-Vulnerabilities"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "curious",
+      "description": "A source-anchored teardown of ARTEX, a third-party pentest engine: planning, shared state, worker coordination, evidence capture, and finding verification, with comparisons across three upstream variants.",
+      "url": "https://github.com/jaiswalakshansh/curious"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "pentest-agents-verification-gap",
+      "description": "A code-level comparison of five autonomous pentest tools at pinned commits. Evidence-tagged dossiers and a verification matrix distinguish implemented behavior from vendor claims.",
+      "url": "https://github.com/jaiswalakshansh/pentest-agents-verification-gap"
+    }
+  ]
+}
   </script>
 
   <!-- Structured Data: Breadcrumb -->
@@ -102,64 +134,172 @@
   </script>
 
   <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/contributions.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/images/dp.jpeg" sizes="any">
   <link rel="apple-touch-icon" href="/assets/images/dp.jpeg">
   <link rel="manifest" href="/site.webmanifest">
 </head>
-<body>
+<body class="contributions-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="navbar" aria-label="Primary">
     <div class="nav-container">
       <a class="logo" href="/" aria-label="Home">Akshansh Jaiswal</a>
-      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-links">
         <span></span><span></span><span></span>
       </button>
-      <ul class="nav-links">
+      <ul class="nav-links" id="primary-links">
         <li><a href="/">Home</a></li>
         <li><a href="/posts.html">Blog</a></li>
-        <li><a href="/contributions.html">Contributions</a></li>
+        <li><a href="/contributions.html" aria-current="page">Contributions</a></li>
         <li><a href="/assets/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         <li><a href="/community.html">Community</a></li>
       </ul>
     </div>
   </nav>
 
-  <main class="contributions">
-    <h1>GitHub Projects</h1>
-    <div class="project-card">
-      <h2><a href="https://github.com/rewanthtammana/Damn-Vulnerable-Bank" target="_blank" rel="noopener">Damn Vulnerable Bank App (DVBA)</a></h2>
-      <p>An intentionally vulnerable Node.js-based banking application to help bug bounty hunters and developers understand common security flaws.</p>
-    </div>
-    <div class="project-card">
-      <h2><a href="https://github.com/jaiswalakshansh/Vuldroid" target="_blank" rel="noopener">Vuldroid</a></h2>
-      <p>A vulnerable Android application designed for learning and practicing mobile app exploitation techniques such as WebView XSS, intent hijacking, and insecure storage.</p>
-    </div>
-    <div class="project-card">
-      <h2><a href="https://github.com/th3-j0k3r/Patronus" target="_blank" rel="noopener">Patronus</a></h2>
-      <p>A powerful Android runtime instrumentation framework focused on red team assessments and app analysis, designed to help identify and bypass runtime protections.</p>
-    </div>
+  <main id="main-content" class="contributions" tabindex="-1">
+    <header class="contributions-intro">
+      <p class="contributions-eyebrow">// open source &amp; speaking</p>
+      <h1>Contributions</h1>
+      <p class="contributions-lead">Tools, research, and talks across AI, application, and mobile security. Explore the code, dig into the research, or catch a session.</p>
+      <nav class="contributions-jumps" aria-label="On this page">
+        <a href="#projects">Projects <span>07</span><span aria-hidden="true">↓</span></a>
+        <a href="#talks">Talks <span>05</span><span aria-hidden="true">↓</span></a>
+      </nav>
+    </header>
 
-    <h1>Talks Delivered</h1>
-    <div class="talk-card">
-      <h2><a href="https://indico.neic.no/event/287/contributions/1485/" target="_blank" rel="noopener">Context is the Moat: Why AI Security Tools Fail Without It – BSides Ume 2026</a></h2>
-      <p><strong>17 June 2026, 10:00 CEST · Umeå Universitet</strong> — A practitioner-focused talk on why AI security tools fail without organization-specific codebase, infrastructure, and incident context—and how to evaluate those tools without treating their output as ground truth.</p>
-    </div>
-    <div class="talk-card">
-      <h2><a href="https://www.youtube.com/watch?v=p87T-PhVx-g" target="_blank" rel="noopener">Attack Surface for Android Apps – Red Team Village</a></h2>
-      <p>Delivered a technical session at Red Team Village covering attack vectors in Android applications, reverse engineering, and tooling approaches.</p>
-    </div>
-    <div class="talk-card">
-      <h2><a href="https://2022.threatcon.io/about_speaker?id=Akshansh_Jaiswal" target="_blank" rel="noopener">Discovering the Hidden Treasures in Mobile Apps – ThreatCon 2022</a></h2>
-      <p>Spoke at ThreatCon Nepal on advanced mobile security issues and hands-on findings in real-world Android applications.</p>
-    </div>
-    <div class="talk-card">
-      <h2><a href="https://www.blackhat.com/asia-22/arsenal/schedule/presenters.html#akshansh-jaiswal-42992" target="_blank" rel="noopener">Black Hat Asia 2022 – Patronus</a></h2>
-      <p>Showcased Patronus, an Android runtime instrumentation framework, at the Black Hat Arsenal stage in Singapore.</p>
-    </div>
-    <div class="talk-card">
-      <h2><a href="https://www.linkedin.com/posts/akshanshjaiswal_blackhat-blackhat2023-android-activity-7050409832780070912-sNHO/" target="_blank" rel="noopener">Black Hat Asia 2023 – Advanced Android Runtime Attacks</a></h2>
-      <p>Returned to Black Hat Asia in 2023 to present advanced Android runtime vulnerability chains and exploitation paths using open-source tooling.</p>
-    </div>
+    <section class="contributions-section" id="projects" aria-labelledby="projects-title">
+      <header class="contributions-section-header">
+        <h2 id="projects-title"><span aria-hidden="true">01 / </span>Open-source projects</h2>
+        <p>Explore the repositories and their documentation.</p>
+      </header>
+      <section class="project-group" aria-labelledby="recent-title">
+        <h3 id="recent-title" class="project-group-title">Recent work</h3>
+        <ul class="contribution-grid">
+          <li class="contribution-project">
+            <article>
+              <p class="project-kind">AI-assisted SAST · Prototype</p>
+              <h4><a href="https://github.com/jaiswalakshansh/crucible">crucible</a></h4>
+              <p>A static-analysis prototype combining tree-sitter taint analysis for Python, JavaScript, and TypeScript with validation gates and SARIF output. Execution-based proof is limited to supported Python code-execution sinks.</p>
+              <a class="project-source" href="https://github.com/jaiswalakshansh/crucible" aria-label="View crucible on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="contribution-project">
+            <article>
+              <p class="project-kind">Vulnerability research · Local labs</p>
+              <h4><a href="https://github.com/jaiswalakshansh/Reversing-Vulnerabilities">Reversing-Vulnerabilities</a></h4>
+              <p>Self-contained Docker labs for publicly disclosed vulnerabilities. Root-cause and code-flow analysis, reproduction steps, and patched controls cover GitLab, PHP, Brotli/Node.js, simple-git, and Pangolin.</p>
+              <a class="project-source" href="https://github.com/jaiswalakshansh/Reversing-Vulnerabilities" aria-label="View Reversing-Vulnerabilities on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="contribution-project">
+            <article>
+              <p class="project-kind">Agent architecture · Research</p>
+              <h4><a href="https://github.com/jaiswalakshansh/curious">curious</a></h4>
+              <p>A source-anchored teardown of ARTEX, a third-party pentest engine: planning, shared state, worker coordination, evidence capture, and finding verification, with comparisons across three upstream variants.</p>
+              <a class="project-source" href="https://github.com/jaiswalakshansh/curious" aria-label="View curious on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="contribution-project">
+            <article>
+              <p class="project-kind">Comparative research · Five tools</p>
+              <h4><a href="https://github.com/jaiswalakshansh/pentest-agents-verification-gap">pentest-agents-verification-gap</a></h4>
+              <p>A code-level comparison of five autonomous pentest tools at pinned commits. Evidence-tagged dossiers and a verification matrix distinguish implemented behavior from vendor claims.</p>
+              <a class="project-source" href="https://github.com/jaiswalakshansh/pentest-agents-verification-gap" aria-label="View pentest-agents-verification-gap on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+        </ul>
+      </section>
+      <section class="project-group" aria-labelledby="earlier-title">
+        <h3 id="earlier-title" class="project-group-title">Security tools &amp; learning apps</h3>
+        <ul class="contribution-grid contribution-grid--existing">
+          <li class="contribution-project">
+            <article>
+              <p class="project-kind">Application security</p>
+              <h4><a href="https://github.com/rewanthtammana/Damn-Vulnerable-Bank">Damn Vulnerable Bank App (DVBA)</a></h4>
+              <p>An intentionally vulnerable Node.js-based banking application to help bug bounty hunters and developers understand common security flaws.</p>
+              <a class="project-source" href="https://github.com/rewanthtammana/Damn-Vulnerable-Bank" aria-label="View Damn Vulnerable Bank App (DVBA) on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="contribution-project">
+            <article>
+              <p class="project-kind">Android security</p>
+              <h4><a href="https://github.com/jaiswalakshansh/Vuldroid">Vuldroid</a></h4>
+              <p>A vulnerable Android application designed for learning and practicing mobile app exploitation techniques such as WebView XSS, intent hijacking, and insecure storage.</p>
+              <a class="project-source" href="https://github.com/jaiswalakshansh/Vuldroid" aria-label="View Vuldroid on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+          <li class="contribution-project">
+            <article>
+              <p class="project-kind">Runtime instrumentation</p>
+              <h4><a href="https://github.com/th3-j0k3r/Patronus">Patronus</a></h4>
+              <p>A powerful Android runtime instrumentation framework focused on red team assessments and app analysis, designed to help identify and bypass runtime protections.</p>
+              <a class="project-source" href="https://github.com/th3-j0k3r/Patronus" aria-label="View Patronus on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="contributions-section" id="talks" aria-labelledby="talks-title">
+      <header class="contributions-section-header">
+        <h2 id="talks-title"><span aria-hidden="true">02 / </span>Talks delivered</h2>
+        <p>Conference sessions, demonstrations, and practical security research.</p>
+      </header>
+      <ul class="contribution-talks">
+        <li class="contribution-talk">
+          <article>
+            <p class="talk-venue">BSides Ume · 2026</p>
+            <div>
+              <h3><a href="https://indico.neic.no/event/287/contributions/1485/">Context is the Moat: Why AI Security Tools Fail Without It – BSides Ume 2026</a></h3>
+              <p><strong>17 June 2026, 10:00 CEST · Umeå Universitet</strong> — A practitioner-focused talk on why AI security tools fail without organization-specific codebase, infrastructure, and incident context—and how to evaluate those tools without treating their output as ground truth.</p>
+              <a class="talk-source" href="https://indico.neic.no/event/287/contributions/1485/" aria-label="View details for Context is the Moat: Why AI Security Tools Fail Without It – BSides Ume 2026">View talk <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="contribution-talk">
+          <article>
+            <p class="talk-venue">Red Team Village</p>
+            <div>
+              <h3><a href="https://www.youtube.com/watch?v=p87T-PhVx-g">Attack Surface for Android Apps – Red Team Village</a></h3>
+              <p>Delivered a technical session at Red Team Village covering attack vectors in Android applications, reverse engineering, and tooling approaches.</p>
+              <a class="talk-source" href="https://www.youtube.com/watch?v=p87T-PhVx-g" aria-label="Watch Attack Surface for Android Apps – Red Team Village">Watch session <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="contribution-talk">
+          <article>
+            <p class="talk-venue">ThreatCon · 2022</p>
+            <div>
+              <h3><a href="https://2022.threatcon.io/about_speaker?id=Akshansh_Jaiswal">Discovering the Hidden Treasures in Mobile Apps – ThreatCon 2022</a></h3>
+              <p>Spoke at ThreatCon Nepal on advanced mobile security issues and hands-on findings in real-world Android applications.</p>
+              <a class="talk-source" href="https://2022.threatcon.io/about_speaker?id=Akshansh_Jaiswal" aria-label="View details for Discovering the Hidden Treasures in Mobile Apps – ThreatCon 2022">View talk <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="contribution-talk">
+          <article>
+            <p class="talk-venue">Black Hat Asia · 2022</p>
+            <div>
+              <h3><a href="https://www.blackhat.com/asia-22/arsenal/schedule/presenters.html#akshansh-jaiswal-42992">Black Hat Asia 2022 – Patronus</a></h3>
+              <p>Showcased Patronus, an Android runtime instrumentation framework, at the Black Hat Arsenal stage in Singapore.</p>
+              <a class="talk-source" href="https://www.blackhat.com/asia-22/arsenal/schedule/presenters.html#akshansh-jaiswal-42992" aria-label="View details for Black Hat Asia 2022 – Patronus">View talk <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </li>
+        <li class="contribution-talk">
+          <article>
+            <p class="talk-venue">Black Hat Asia · 2023</p>
+            <div>
+              <h3><a href="https://www.linkedin.com/posts/akshanshjaiswal_blackhat-blackhat2023-android-activity-7050409832780070912-sNHO/">Black Hat Asia 2023 – Advanced Android Runtime Attacks</a></h3>
+              <p>Returned to Black Hat Asia in 2023 to present advanced Android runtime vulnerability chains and exploitation paths using open-source tooling.</p>
+              <a class="talk-source" href="https://www.linkedin.com/posts/akshanshjaiswal_blackhat-blackhat2023-android-activity-7050409832780070912-sNHO/" aria-label="View details for Black Hat Asia 2023 – Advanced Android Runtime Attacks">View talk <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
   </main>
 
   <footer class="site-footer">

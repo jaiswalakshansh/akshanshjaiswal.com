@@ -12,7 +12,9 @@
     var body = document.body;
 
     if (hamburger && navLinks) {
+      hamburger.closest('.navbar').classList.add('enhanced-nav');
       function closeMenu() {
+        hamburger.setAttribute('aria-expanded', 'false');
         hamburger.classList.remove('active');
         navLinks.classList.remove('active');
         body.classList.remove('menu-open');
@@ -20,6 +22,7 @@
       hamburger.addEventListener('click', function (e) {
         e.stopPropagation();
         var open = hamburger.classList.toggle('active');
+        hamburger.setAttribute('aria-expanded', String(open));
         navLinks.classList.toggle('active', open);
         body.classList.toggle('menu-open', open);
       });
@@ -29,7 +32,12 @@
       document.addEventListener('click', function (e) {
         if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) closeMenu();
       });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && hamburger.classList.contains('active')) {
+          closeMenu();
+          hamburger.focus();
+        }
+      });
       window.addEventListener('resize', function () { if (window.innerWidth > 768) closeMenu(); });
     }
 

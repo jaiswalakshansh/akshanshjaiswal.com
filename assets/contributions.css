@@ -1,0 +1,101 @@
+/* Contributions: the shared terminal palette with a quieter content layout. */
+.contributions-page { --text-dim: #94a1b2; }
+.contributions-page .skip-link {
+  position: fixed; top: .5rem; left: 1rem; z-index: 1100;
+  padding: .65rem 1rem; background: var(--bg-elev); border: 2px solid var(--accent);
+  transform: translateY(-160%);
+}
+.contributions-page .skip-link:focus { transform: none; }
+.contributions-page .contributions { margin: 4.5rem auto 5rem; }
+.contributions-intro { max-width: 740px; margin-bottom: 4rem; }
+.contributions-eyebrow {
+  font: .8rem var(--mono); color: var(--accent-2); margin: 0 0 1rem;
+}
+.contributions-intro h1 {
+  font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.2;
+  padding-left: 1.1ch; margin: 0 0 1.25rem; letter-spacing: -.04em;
+}
+.contributions-lead { font-size: 1.08rem; max-width: 64ch; margin: 0; }
+.contributions-jumps { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.contributions-jumps a {
+  display: inline-flex; align-items: center; gap: .8rem;
+  min-height: 44px; padding: .5rem .9rem; font: .85rem var(--mono);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-soft);
+}
+.contributions-jumps a span { color: var(--text-dim); }
+.contributions-jumps a:hover { border-color: var(--accent); }
+.contributions-section { scroll-margin-top: 6rem; }
+.contributions-section + .contributions-section { margin-top: 5rem; }
+.contributions-section-header { border-top: 1px solid var(--border); padding-top: 1.75rem; margin-bottom: 2rem; }
+.contributions-section-header h2 { font: 600 clamp(1.1rem, 3vw, 1.35rem)/1.5 var(--mono); margin: 0 0 .6rem; }
+.contributions-section-header h2 span { color: var(--accent-2); font-size: .8em; }
+.contributions-section-header p { margin: 0; color: var(--text-dim); }
+.project-group + .project-group { margin-top: 2.75rem; }
+.project-group-title { font: 500 .85rem/1.6 var(--mono); color: var(--text-dim); margin: 0 0 1rem; }
+.contribution-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.contribution-project { min-width: 0; }
+.contribution-project article {
+  height: 100%; display: flex; flex-direction: column; align-items: flex-start;
+  padding: 1.75rem; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-soft); transition: border-color .18s ease;
+}
+.contribution-project article:hover, .contribution-project article:focus-within { border-color: #4a6c76; }
+.contribution-project .project-kind { font: .75rem/1.6 var(--mono); color: var(--accent-2); margin: 0 0 1rem; }
+.contribution-project h4 { font: 600 1.08rem/1.55 var(--mono); margin: 0 0 1rem; overflow-wrap: anywhere; }
+.contribution-project h4 a, .contribution-talk h3 a { color: var(--text-bright); }
+.contribution-project h4 a:hover, .contribution-talk h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.contribution-project p { margin: 0 0 1.25rem; font-size: .94rem; }
+.contribution-project .project-source, .talk-source {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px;
+  font: .8rem/1.5 var(--mono); margin-top: auto;
+}
+.project-source:hover, .talk-source:hover { text-decoration: underline; text-underline-offset: .2em; }
+.contribution-grid--existing { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.contribution-grid--existing article { padding: 1.5rem; }
+.contribution-talks { list-style: none; margin: 0; padding: 0; }
+.contribution-talk { padding: 2rem 0; border-bottom: 1px solid var(--border); }
+.contribution-talk:first-child { padding-top: .5rem; }
+.contribution-talk article { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2rem; }
+.contribution-talk .talk-venue { font: .8rem/1.7 var(--mono); color: var(--accent-3); margin: .2rem 0 0; }
+.contribution-talk h3 { font: 600 1.08rem/1.6 var(--mono); margin: 0 0 .8rem; overflow-wrap: anywhere; }
+.contribution-talk p { margin: 0 0 .75rem; max-width: 72ch; font-size: .94rem; }
+.contributions-page .foot-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.contributions-page main:focus { outline: none; }
+@media (max-width: 900px) {
+  .contribution-grid--existing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contribution-talk article { grid-template-columns: 160px minmax(0, 1fr); gap: 1.5rem; }
+}
+@media (max-width: 768px) {
+  .contributions-page .contributions { margin-top: 2.75rem; }
+  .contributions-intro { margin-bottom: 3rem; }
+  .contributions-page .nav-container { flex-wrap: wrap; }
+  /* Navigation stays visible without JavaScript; JS enables a disclosure. */
+  .contributions-page .hamburger { display: none; min-width: 44px; min-height: 44px; justify-content: center; }
+  .contributions-page .nav-links {
+    position: static; width: 100%; max-width: none; height: auto; padding: .75rem 0;
+    flex-direction: row; flex-wrap: wrap; gap: .25rem 1rem; background: var(--bg);
+    border: none; backdrop-filter: none; transition: none;
+  }
+  .contributions-page .nav-links li a { font-size: .9rem; min-height: 44px; padding: .5rem .2rem; }
+  .contributions-page .enhanced-nav .hamburger { display: flex; }
+  .contributions-page .enhanced-nav .nav-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    padding: 1rem 1.25rem; border-bottom: 1px solid var(--border);
+    flex-direction: column; max-height: calc(100dvh - 58px); overflow-y: auto;
+  }
+  .contributions-page .enhanced-nav .nav-links.active { display: flex; }
+  .contributions-page.menu-open { overflow: auto; }
+}
+@media (max-width: 640px) {
+  .contribution-grid, .contribution-grid--existing { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .contribution-project article, .contribution-grid--existing article { padding: 1.5rem; }
+  .contribution-talk article { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .contribution-talk { padding: 1.75rem 0; }
+  .contributions-section + .contributions-section { margin-top: 3.5rem; }
+}
+@media print {
+  .contributions-page { --text: #222; --text-dim: #444; --text-bright: #000; --accent: #000; --accent-2: #000; --accent-3: #000; }
+  .contributions-jumps, .skip-link { display: none; }
+  .contribution-project article { background: #fff; break-inside: avoid; }
+  .contribution-talk { break-inside: avoid; }
+}
